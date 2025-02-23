@@ -13,7 +13,7 @@ Prepares you for:
 
 Courses:
 1. Introduction to data engineering
-2. 
-3. 
-4. 
+2. Source Systems, Data Ingestion, and Pipelines
+3. Data Storage and Queries
+4. Data Modeling, Transformation, and Serving
 
