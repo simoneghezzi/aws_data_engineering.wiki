@@ -8,6 +8,7 @@ The course will focus on the central block and the undercurrents.
 
 
 *Stakeholders and business value*
+
 Main stakeholders for a data engineer are those before and after you in the value chain; a good relationship and open communication with both is essential to make a good job:
 
 <img width="767" alt="image" src="https://github.com/user-attachments/assets/eb9d48d0-2b3b-4962-bdab-cedea0aed4dd" />
@@ -15,6 +16,7 @@ Main stakeholders for a data engineer are those before and after you in the valu
 The ultimate goal of any data job is to create business value, so as Bill Inmon says, use the same logic that a famous bank robber used; when asked "why do you rob banks", he answered "because that's where the money is". Follow the money, and don't get lost in new technical tools or technical details.
 If you notice (like I did at Sunrise) that your team is seen as a cost center, it means that you didn't do a good job following the business value. So the first thing when you meet an executive, is to ask what they are trying to achieve, and figure out how data can help with that.
 Also, sometimes you can help someone whose job does generate cash for the company; in that case, you don't want to simply respond to their requests, but offer to go one or more steps forward, and really build value-generating solutions that really go to the heart of the organization.
+
 Some elementary forms of value include:
 - increase revenue
 - reduce costs
