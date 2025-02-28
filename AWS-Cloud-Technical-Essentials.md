@@ -113,6 +113,9 @@ There are other options, a document db that allows more advanced queries and bet
 
 <img width="605" alt="image" src="https://github.com/user-attachments/assets/ef669416-17d2-46e3-a7aa-99a5f1f7e344" />
 
+**video on DynamoDB**
+
+
 Un breve riassunto di cosa vuol dire ACID, finalmente spiegato bene da chatGPT:  
 | **Proprietà** | **Descrizione** | **Esempio** |
 |--------------|----------------|-------------|
