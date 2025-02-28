@@ -70,6 +70,17 @@ An Internet Gateway and attach it to the VPC:
 A custom route table:
 **link to video, as audio is also needed**
 
+**Securing (or opening) the network:**
+- Security group: this comes mandatory with every EC2 instance; **inbound closed, outbound open by default**; stateful, so you just configure access once for both in and out.
+Optionally:
+- ACL = access control lists; a firewall build around each subnet, defining rules both for inbound and outbound; it's all **open by default**; stateless, so remember to set both rules, for the subnet to allow traffic both in and out.
+
+How to set up a security group:  **add video security groups**
+
+
+How to set up an ACL:  ** add video ACLs **
+
+
 
 
 
