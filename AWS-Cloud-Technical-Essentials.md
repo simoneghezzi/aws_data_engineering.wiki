@@ -81,6 +81,16 @@ How to set up a security group:  **add video security groups**
 How to set up an ACL:  **add video ACLs**
 
 
+**Storage**
+
+Apart from databases, storage can be of 3 types:
+
+- **FIle storage:** traditional way, i.e. Windows explorer: folder structure, data of a file are all together, faster write the first time, but slower updates.
+- **Object storage:**  like FIle storage, but no folder structure.
+- **Block storage:** partitions data (in blocks), faster data updates
+
+<img width="640" alt="image" src="https://github.com/user-attachments/assets/10e43208-7b76-4c8b-88be-b06bc74cb60a" />
+
 
 
 
