@@ -97,7 +97,12 @@ Apart from databases, storage can be of 3 types:
 
 <img width="640" alt="image" src="https://github.com/user-attachments/assets/10e43208-7b76-4c8b-88be-b06bc74cb60a" />
 
+**Databases**
 
+You can install your favorite database on EC2, or use a managed database like RDS, which takes care of everything apart from building and querying data in it.  
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/27915619-7289-4dbe-bb7a-d9459d1e6889" />
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/9ae58856-8956-457d-9bed-d9a657589d41" />
 
 
 
