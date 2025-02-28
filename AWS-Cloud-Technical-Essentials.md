@@ -78,7 +78,7 @@ Optionally:
 How to set up a security group:  **add video security groups**
 
 
-How to set up an ACL:  ** add video ACLs **
+How to set up an ACL:  **add video ACLs**
 
 
 
