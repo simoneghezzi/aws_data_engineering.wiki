@@ -99,11 +99,27 @@ Apart from databases, storage can be of 3 types:
 
 **Databases**
 
-You can install your favorite database on EC2, or use a managed database like RDS, which takes care of everything apart from building and querying data in it.  
+You can install your favorite database on EC2, or use a managed database like RDS, which takes care of everything apart from building and querying data in it. You can create 2 DB instances in different AZs and it will keep the 2 in sync automatically.
+RDS is an AWS managed version of SQL server, My Sql, Posgres. It charges per hour, including when idle.
+Amazon Aurora is an Amazon product, cloud native, faster than i.e. SQL server or my SQL. 
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/27915619-7289-4dbe-bb7a-d9459d1e6889" />
 <img width="300" alt="image" src="https://github.com/user-attachments/assets/9ae58856-8956-457d-9bed-d9a657589d41" />
 
+**video set up RDS**
+
+A cheaper option when you don't have to join tables, but i.e. only have one table like an employee directory, is DynamoDB, a document database that charges per use and not per time active. 
+There are other options, a document db that allows more advanced queries and better ACID, a graph, and a blockchain.
+
+<img width="605" alt="image" src="https://github.com/user-attachments/assets/ef669416-17d2-46e3-a7aa-99a5f1f7e344" />
+
+Un breve riassunto di cosa vuol dire ACID, finalmente spiegato bene da chatGPT:  
+| **Proprietà** | **Descrizione** | **Esempio** |
+|--------------|----------------|-------------|
+| **A** → **Atomicità** | La transazione è un blocco indivisibile: **o tutte le operazioni vengono completate, o nessuna viene applicata**. | Se trasferisci 100€ da un conto all'altro, i soldi devono essere **rimossi dal primo conto e aggiunti al secondo**. Se una delle due operazioni fallisce, la transazione viene annullata. |
+| **C** → **Consistenza** | I dati devono rispettare **vincoli e regole definite dal database** prima e dopo la transazione. | Se un vincolo dice che il saldo di un conto non può essere negativo, una transazione che porta il saldo sotto zero verrà bloccata. |
+| **I** → **Isolamento** | Le transazioni eseguite contemporaneamente **non devono interferire tra loro**. | Se due utenti prenotano l'ultimo biglietto di un concerto allo stesso tempo, solo uno dei due deve riuscire a comprarlo. |
+| **D** → **Durabilità** | Una volta completata, una transazione è **permanente** e non può essere persa anche in caso di crash. | Se un pagamento è stato completato e il server si riavvia, l’operazione deve rimanere registrata nel database. |
 
 
 
