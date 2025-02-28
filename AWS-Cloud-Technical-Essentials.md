@@ -85,9 +85,15 @@ How to set up an ACL:  **add video ACLs**
 
 Apart from databases, storage can be of 3 types:
 
-- **FIle storage:** traditional way, i.e. Windows explorer: folder structure, data of a file are all together, faster write the first time, but slower updates.
-- **Object storage:**  like FIle storage, but no folder structure.
-- **Block storage:** partitions data (in blocks), faster data updates
+- **File storage:** traditional way, i.e. Windows explorer: folder structure, data of a file are all together, faster write the first time, but slower updates. EFS=elastic file system offers this option, useful for i.e. web sites that have a folder hierarchy.
+- **Object storage (S3):**  like File storage, but no folder structure. S3 is detached from EC2, you don't mount it, on the opposite, can be  accessible, if configured, from everywhere in the web. You can group the objects in folders, but there is no real hierarchy, it's only for users to kind of search more easily. You can use IAM policy or S3 bucket policy, which is attached to that particular S3 bucket.
+
+**S3 installation video**
+
+- **Block storage:** partitions data (in blocks), faster data updates, for small data, expensive
+  - Needed when you launch an EC2 instance, as boot volume; can be 
+    - internal to the EC2 (**Instance store**), meaning you use part of the server's hard disk --> faster, but you lose it when you terminate the instance, so it's not for data, but to host the OS or the applications
+    - external (**EBS=elastic block store**), this is for frequently updated data, like databases, survives after the instance is stopped or terminated. can be SSD or normal disc. EBS snapshots backup your EBS data in redundant locations to ensure you don't lose your data. normally can be connected to only one EC2 instance at a time, so it's not for photos or web sites.
 
 <img width="640" alt="image" src="https://github.com/user-attachments/assets/10e43208-7b76-4c8b-88be-b06bc74cb60a" />
 
