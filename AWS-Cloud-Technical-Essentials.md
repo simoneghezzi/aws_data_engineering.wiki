@@ -3,6 +3,8 @@ We will build an employee directory, with the following architecture:
 
 <img width="713" alt="image" src="https://github.com/user-attachments/assets/0e34176d-0737-43b1-8599-991761e06d54" />  
 
+Before we start, when you work with the cloud, **always check which region you are in**, i.e. if you don't fins an EC2 or something, you might be in the wrong region.
+
 **IAM**
 
 First things first, as soon as you create a AWS account, enable MFA for the root user and create other users for your daily tasks, including administrative tasks. Do not use the root user on a daily basis, but only when strictly necessary. This mitigates risk for your account.
@@ -33,10 +35,35 @@ It executes i.e. python (Java, JScript, etc.) files in response to a trigger eve
 It scales automatically, but has the limitation that **run-time must be below 15 minutes**.
 It is preferrable especially for infrequent triggers, so you don't have to pay for an EC2 instance that stays up all day to process rare events. Lambda charges you per run-time, so a perfect case for a deamon listening essentially for free.
 
+Here's a video of how to create an EC2 instance **ADD VIDEO TO S3**
+
+
 **Networking**  
 
+While a Lambda function doesn't need a VPC, when you launch an EC2 instance, it comes with a network around it, like walls protecting a computer.  
+AWS creates a VPC for you automatically. However, we will now learn how to build a VPC tailored for our needs and with increased security compared to the default VPC.  
+Steps to build a VPC:
+- Choose your region and AZs (typically 2 for risk mitigation)
+- Assign IP addresses using CIDR notation, i.e. 10.0.1.0/24. CIDR defines which portion (in bits) of the IP address is fixed (the rest can be any number between 0 and 255). i.e. 10.0.1.0/24 means that the first 24 bits (the first 3 parts if the address, 10.0.0) are fixed; the last piece can move between 0 and 255, so you have 2555 addresses available, which is of for small networks.
+- Create **subnets** (normally one public i.e. for a web server, one private for the database) for each AZ. The difference is defined by a **route table** that lists, within the VPC, the subnets that are accessible; those not in the list, are not accessible = private. ROut table is created automatically but you need to manually add the subnets you want exposed. 
+- Create an **Internet Gateway** and attach it to the VPC, to connect the VPC to the Internet; 
+- or, a **Virtual Private Gateway** that only connects to your computer or on-premises server 
+- Create a custom route table that connects subnets to the gateway, if needed.
+
+<img width="400" src="https://github.com/user-attachments/assets/687ca64c-dd2f-42c7-a1c6-93e2e03b247a"/>
 
 
+Here's how to create a VPC:  
+![VPC](https://github.com/user-attachments/assets/d5469782-92d0-4ded-9d41-5fb1be1ad5a7)
+
+A Subnet:  
+![Subnet](https://github.com/user-attachments/assets/2c64c9c8-9620-4a68-a89d-2a9594f02ee2)
+
+An Internet Gateway and attach it to the VPC:  
+![Internet_gateway](https://github.com/user-attachments/assets/6d10ef4c-7bbd-41c1-a331-15af6de3157a)
+
+A custom route table:
+**link to video, as audio is also needed**
 
 
 
