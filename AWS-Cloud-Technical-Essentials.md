@@ -42,6 +42,7 @@ Here's a video of how to create an EC2 instance **ADD VIDEO TO S3**
 
 While a Lambda function doesn't need a VPC, when you launch an EC2 instance, it comes with a network around it, like walls protecting a computer.  
 AWS creates a VPC for you automatically. However, we will now learn how to build a VPC tailored for our needs and with increased security compared to the default VPC.  
+
 Steps to build a VPC:
 - Choose your region and AZs (typically 2 for risk mitigation)
 - Assign IP addresses using CIDR notation, i.e. 10.0.1.0/24. CIDR defines which portion (in bits) of the IP address is fixed (the rest can be any number between 0 and 255). i.e. 10.0.1.0/24 means that the first 24 bits (the first 3 parts if the address, 10.0.0) are fixed; the last piece can move between 0 and 255, so you have 2555 addresses available, which is of for small networks.
@@ -53,17 +54,23 @@ Steps to build a VPC:
 <img width="400" src="https://github.com/user-attachments/assets/687ca64c-dd2f-42c7-a1c6-93e2e03b247a"/>
 
 
+Here's the network we want to build:  
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/7580a039-f910-489f-af99-231f2471a32b" />
+
+
 Here's how to create a VPC:  
-![VPC](https://github.com/user-attachments/assets/d5469782-92d0-4ded-9d41-5fb1be1ad5a7)
+<img width="600" src="https://github.com/user-attachments/assets/d5469782-92d0-4ded-9d41-5fb1be1ad5a7" />
 
 A Subnet:  
-![Subnet](https://github.com/user-attachments/assets/2c64c9c8-9620-4a68-a89d-2a9594f02ee2)
+<img width="600" src="https://github.com/user-attachments/assets/2c64c9c8-9620-4a68-a89d-2a9594f02ee2" />
 
 An Internet Gateway and attach it to the VPC:  
-![Internet_gateway](https://github.com/user-attachments/assets/6d10ef4c-7bbd-41c1-a331-15af6de3157a)
+<img width="600" src="https://github.com/user-attachments/assets/6d10ef4c-7bbd-41c1-a331-15af6de3157a" />
 
 A custom route table:
 **link to video, as audio is also needed**
+
+
 
 
 
