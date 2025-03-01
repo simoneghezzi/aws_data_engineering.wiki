@@ -156,7 +156,11 @@ The same application that we built in this course, can be built more easily usin
 Not how you don't need to create VPC, security groups, load balancers, etc. because the networking part is taken care of.
 
 
+**Amazon Bedrock and Amazon Q**
 
-  
+Bedrock gives you access to LLMs. ALlows to fine tune a model or add repositories of company data to improve responses throug RAG.  
+Q is a chatbot powered by Bedrock, so it's like AWS' chatGPT, specialized in AWS questions.  
+
+
 
 
