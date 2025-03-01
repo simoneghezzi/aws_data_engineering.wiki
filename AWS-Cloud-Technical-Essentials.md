@@ -130,5 +130,26 @@ Un breve riassunto di cosa vuol dire ACID, finalmente spiegato bene da chatGPT:
 **Monitoring**
 
 Now that you've built the app, you want to monitor it's adoption and eventually scale up or down.  
+
 **Amazon Cloud Watch** 
+
+It allows you to create dashboards with several pre-built metrics and others that you can create. You can share them with other users.
+You can set various alarms when thresholds are met, and you can configure automated actions if needed, i.e. messages to email addresses, but also auto scaling and others.
+Auto scaling opens and closes additional EC2 instances based on rules that can be defined by the user.
+You define a template for the EC2 instances that will be needed (i.e. the same as the one currently running), and an auto-scaling group (i.e. network, AZ, how many instances, under which conditions, connect to load balancer, etc.)
+EC2 auto scaling will take care of the rest.
+
+**ELB=elastic load balancer**
+
+This is a little jewel: designed for high availability and scales automatically with no configuration needed. works at region level, so no need to swt AZs.  
+The load balancer listens for and receives i.e. http requests, selects the receiver (EC2 instance, lambda or IP addresses) based on pre-defined rules, checks that the receiver is healthy, forwards the request, receives the response and sends it back to the requestor. so really stays in the middle.
+
+**Video load balancer**
+
+
+
+
+
+  
+
 
