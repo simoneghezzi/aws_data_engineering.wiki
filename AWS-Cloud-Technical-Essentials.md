@@ -147,6 +147,13 @@ The load balancer listens for and receives i.e. http requests, selects the recei
 **Video load balancer**
 
 
+**Serverless**
+
+The same application that we built in this course, can be built more easily using lambda:
+
+<img width="776" alt="image" src="https://github.com/user-attachments/assets/a2885515-c854-4ec9-aff2-9872468e7a50" />
+
+Not how you don't need to create VPC, security groups, load balancers, etc. because the networking part is taken care of.
 
 
 
