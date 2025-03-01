@@ -126,3 +126,9 @@ Un breve riassunto di cosa vuol dire ACID, finalmente spiegato bene da chatGPT:
 
 
 
+
+**Monitoring**
+
+Now that you've built the app, you want to monitor it's adoption and eventually scale up or down.  
+**Amazon Cloud Watch** 
+
