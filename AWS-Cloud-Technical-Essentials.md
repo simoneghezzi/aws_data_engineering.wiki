@@ -1,4 +1,4 @@
-This course is an AWS intro for technical people.
+This course is an [AWS intro for technical people](https://www.coursera.org/learn/aws-cloud-technical-essentials).
 
 You don't need an AWS account, but in case you want one:
 - [Getting started with AWS](https://docs.aws.amazon.com/accounts/latest/reference/getting-started.html)
