@@ -15,9 +15,9 @@ Applications, such as EC2, can have **IAM roles**, like temporary access to a de
 
 **Compute**
 
-The basic service is **EC2**, a virtual machine, but containers and serverless have been added more recently and represent a more modern solution today: lambda for small (i.e. runtime <15 mins) programs written in pyton or other languages, containers for off-the-shelf applications.  
+The basic service is **EC2**, a virtual machine, but containers and lambda are both serverless and have been added more recently: lambda for small (i.e. runtime <15 mins) programs written in pyton or other languages, containers for off-the-shelf applications.  
 
-EC2 instances are located in networks called VPC (Virtual private clouds); serverless doesn't need that.  
+EC2 instances are located in networks called VPC (Virtual private clouds); containers also need that, while lambda doesn't.  
 On EC2, you pretty much use it like a laptop that comes with a selected OS; you can install whatever programe you want taken from the internet. You choose CPU, RAM and network connectivity speed.  
 When you have configured your instance the way you want, you can save the image (AMI=AmazonMachine Image) so that next time you need it, it's ready to go, you don't need to re-install things.  
 These are the things you do with an instance, similar to what you do with your laptop. stop-hybernate is like sleep on a laptop.  
@@ -29,13 +29,13 @@ An EC2 instance needs updates and patches, so not fully serverless. However, thi
 A more flexible option is using **containers**; in this case you get the benefit of containers vs. EC2 (virtual machine). Containers are more portable (smaller and load faster) and cloud-agnostic, i.e. you can bring them to another cloud provider or on premise and vice-versa.   One example is if you have a microservices architecture that needs to scale up or down easily. In this case with many apps, containers are usually the best.  
 Containers also help with portability between test and production environments, minimizing the inconsistencies between different environments and so the deployment process.
   
-**Serverless** abstracts from everything that EC2 still needs, like patching, VPC and subnets, load balancing, availability zones, etc.  
+**Serverless** abstracts from everything that EC2 still needs, like patching, load balancing, availability zones, etc.  
 It also changes the shared responsibility model a bit, as Amazon takes care of security patches, while you are left with access management and data encryption.
-So if you want to use containers (Docker or others), you can orchestrate them with Kubernetes (EKS) or Amazon's alternative (ECS), but these run serverless on **AWS Fargate**.
-If you want simply serverless, then the service is called **AWS Lambda**:  
+So if you want to use containers (Docker or others), you can orchestrate them with Kubernetes (EKS) or Amazon's alternative (ECS), but these run serverless on **AWS Fargate**. Fargate still needs VPC and subnets.
+If you want to run small pieces of code, then the service is called **AWS Lambda**:  
 It executes i.e. python (Java, JScript, etc.) files in response to a trigger event, such as a GET request, or other AWS events.  
 It scales automatically, but has the limitation that **run-time must be below 15 minutes**.
-It is preferrable especially for infrequent triggers, so you don't have to pay for an EC2 instance that stays up all day to process rare events. Lambda charges you per run-time, so a perfect case for a deamon listening essentially for free.
+It is preferrable to the EC2 instance especially for **infrequent triggers**, so you don't have to pay for an EC2 instance that stays up all day to process rare events. Lambda charges you per run-time, so a perfect case for a deamon listening essentially for free.
 
 Here's a video of how to create an EC2 instance **ADD VIDEO TO S3**
 
