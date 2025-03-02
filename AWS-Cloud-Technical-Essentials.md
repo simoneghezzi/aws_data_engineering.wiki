@@ -10,7 +10,9 @@ We will build an employee directory, with the following architecture:
 
 <img width="713" alt="image" src="https://github.com/user-attachments/assets/0e34176d-0737-43b1-8599-991761e06d54" />  
 
-Before we start, when you work with the cloud, **always check which region you are in**, i.e. if you don't fins an EC2 or something, you might be in the wrong region.
+
+AWS starts from the **Management console**; from there, you can search for the services you need.
+When you work with the cloud, **always check which region you are in**, i.e. if you don't find an EC2 or something, you might be in the wrong region.
 
 **IAM**
 
@@ -24,6 +26,7 @@ Applications, such as EC2, can have **IAM roles**, like temporary access to a de
 
 The basic service is **EC2**, a virtual machine, but containers and lambda are both serverless and have been added more recently: lambda for small (i.e. runtime <15 mins) programs written in pyton or other languages, containers for off-the-shelf applications.  
 
+Here's is [EC2 documentation](https://docs.aws.amazon.com/ec2/) to get started.
 EC2 instances are located in networks called VPC (Virtual private clouds); containers also need that, while lambda doesn't.  
 On EC2, you pretty much use it like a laptop that comes with a selected OS; you can install whatever programe you want taken from the internet. You choose CPU, RAM and network connectivity speed.  
 When you have configured your instance the way you want, you can save the image (AMI=AmazonMachine Image) so that next time you need it, it's ready to go, you don't need to re-install things.  
