@@ -1,4 +1,11 @@
 This course is an AWS intro for technical people.
+
+You don't need an AWS account, but in case you want one:
+- [Getting started with AWS](https://docs.aws.amazon.com/accounts/latest/reference/getting-started.html)
+- [AWS free tiers explained](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-free-tier.html)
+- [Monitoring costs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/monitor_estimated_charges_with_cloudwatch.html)
+
+
 We will build an employee directory, with the following architecture:
 
 <img width="713" alt="image" src="https://github.com/user-attachments/assets/0e34176d-0737-43b1-8599-991761e06d54" />  
