@@ -52,6 +52,114 @@ Here's a framework that you can use to manage any data engineering project:
 
 
 
+**Week 2 - Data lifecycle**
+
+**Overview**  
+The first step is the **Source systems**, on which you normally have little control or visibility.  
+It is important to get to know these sources and assess any changes coming, downtime, or other issues that can break your pipeline.  
+In a perfect world, they serve data through a reliable API; however this is not the reality for most companies today.  
+You will rely on files, databases of various type, IoT steaming, etc.
+**The key here is to develop a good working relationship with the source system teams.**  
+Key questions:
+- how is the data generated?
+- How can it change over time?
+- how can these changes impact your pipelines?
+
+**Data ingestion** is the second step and often the second bottleneck in the data engineering lifecycle.  
+Key questions:
+- what's the frequency of ingestion? (batch, streaming and how often)
+- what actions can be taken with streaming compared to batch? Streaming is much more complex (time, money, maintenance, downtime), so you want to justify with a solid business case, i.e. fraud detection.
+- how do I do CDC, push or pull?
+
+**Storage**
+Storage can be split into 3 levels:  
+
+- bottom layer: hardware+processing  
+  - SSD is 2-3x more expensive than HDD
+  - RAM is 30-50x more expensive than SSD
+  - Networking, caching and compression help speed up data movements.
+
+- mid layer: Storage systems
+  - Database management system
+  - Object storage
+  - Apache Iceberg or Delta Lake, which allow querying files efficiently
+  - Cache and memory-based storage systems (i.e. REDIS)
+  - Streaming storage (Kafka, AWS Kinesis)
+
+- top layer: Storage abstractions
+  - Data warehouse
+  - Data lake
+  - Data lakehouse
+
+As a data engineer, you will spend the majority of your time on the top layer, based on requirements of:
+- latency
+- scalability
+- cost  
+However, you will be more effective if you have knowledge of the middle and the bottom layer as well.
+Not knowing the different options can lead to significant costs, slow pipelines, or other issues.
+
+**Queries, modeling, transformation**
+This is where you start adding value. 
+You normally query structured and semi-structured data in SQL, cleaning, aggregating, filtering to make data as simple to use as possible for analysts and data scientists.
+Modeling includes de-normalization of the data, to make it simpler to analyze with fewer joins.
+Transformation includes adding a timestamp, map data to correct types (string, integer, etc.) or put records in standard format, enrich a table (adding columns), or featurize data for ML (one hot, etc.).
+
+
+**Serving data**
+The spirit here is not only to make data available, but allowing different clients extract business value from data.
+- BI teams, through reports and dashboards
+- Operational analytics, or monitoring real time data and take action
+- Embedded analytics, or consumer facing analytics products, a dashboard in my eBay for example
+- Reverse ETL, i.e. analyze and clean data hand-written by sales people during meetings with prospects, and then feed them back to the CRM system.
+
+
+- Machine learning is usually more complex and can involve feature creation plus real time data, or lineage, etc.
+
+
+**Undercurrrents**
+
+Data engineering used to be, until 10 years ago, mainly a software engineer job, focused on tools and technology.  
+Today, the role has abstracted from these, but the scope has expanded.  
+Undercurrents are part of this scope expansion and spread across the whole end-to-end lifecycle.
+
+Security:
+- always apply the principle of least priviledge
+- don't ingest sensitive data whenever possible, or at least mask the sensitive data
+- take a security mindset, be defensive
+
+Data management:
+- mainly data governance, rules and processes to ensure quality, security, privacy, and availability.
+- at the core, data quality is data that helps stakeholders solve their problems, adds value to the organization.
+
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/a05c7d1f-7789-4beb-9b81-3cc3b0f9e4d1" />
+
+
+Data architecture:
+A data engineer in a large company is usually not involved with design choices. However, in smaller companies, he is, and in general, it helps to understand what the architecture is about, in order to take good small design decisions when needed.
+Key principles:
+- Good architecture supports the data needs of today, but also of tomorrow; **it takes evolving needs as a constant.** it's not a one time job, but an ongoing effort
+- It makes flexible and reversible decisions (easier with the cloud)
+- Carefully evaluates trade-offs 
+
+<img width="494" alt="image" src="https://github.com/user-attachments/assets/7bde8bb2-45a7-481a-9c40-736ff8984e08" />
+
+
+Data Ops:
+DevOps applied to data products
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/ddda9ea4-8b5c-4a53-bcfe-30538683b7d8" />
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/72e929be-7701-4579-8e62-40180615928a" />
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/6f9b95d1-6086-478a-a146-3129bc7f5ed6" />
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/9ee4df71-1bf9-4453-9b47-d86dda2949ff" />
+
+
+
+   
+
+
 
 
 
