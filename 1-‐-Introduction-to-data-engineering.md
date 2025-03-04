@@ -144,18 +144,25 @@ Key principles:
 <img width="494" alt="image" src="https://github.com/user-attachments/assets/7bde8bb2-45a7-481a-9c40-736ff8984e08" />
 
 
-Data Ops:
+Data Ops:  
 DevOps applied to data products.
 
-Philosophy:
+Philosophy:  
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/ddda9ea4-8b5c-4a53-bcfe-30538683b7d8" />
 
-Pillars:
+Pillars:  
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/72e929be-7701-4579-8e62-40180615928a" />
 
-Automation:
+Automation:  
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/6f9b95d1-6086-478a-a146-3129bc7f5ed6" />
 
+
+Monitoring:  
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/9ee4df71-1bf9-4453-9b47-d86dda2949ff" />
+
+
+
+**Orchestration**  
 Automation can have multiple levels, like in her own lifecycle:
 1. there is a pipeline, but every step is executed manually
 2. some steps get automated, some remain manual (**semi-automatic**) 
@@ -169,12 +176,9 @@ Newer:
 - Prefect
 - Mage 
 
-Monitoring:  
-
-<img width="600" alt="image" src="https://github.com/user-attachments/assets/9ee4df71-1bf9-4453-9b47-d86dda2949ff" />
 
 
-**Orchestration**
+
 
 
 
