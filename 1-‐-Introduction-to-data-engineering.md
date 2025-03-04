@@ -145,15 +145,37 @@ Key principles:
 
 
 Data Ops:
-DevOps applied to data products
+DevOps applied to data products.
 
+Philosophy:
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/ddda9ea4-8b5c-4a53-bcfe-30538683b7d8" />
 
+Pillars:
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/72e929be-7701-4579-8e62-40180615928a" />
 
+Automation:
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/6f9b95d1-6086-478a-a146-3129bc7f5ed6" />
 
+Automation can have multiple levels, like in her own lifecycle:
+1. there is a pipeline, but every step is executed manually
+2. some steps get automated, some remain manual (**semi-automatic**) 
+3. every task is scheduled to run at a certain time of the day, leaving some space between tasks; this is already automation, and has been widely adopted in the past, i.e. with **cron jobs**.
+4. the automatiom process includes dependencies, where one tasks starts when the dependencies have finished. this is the **orchestration**
+
+Popular orchestration tools are:
+- Apache Airflow (leading tool)
+Newer:
+- Dagster
+- Prefect
+- Mage 
+
+Monitoring:  
+
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/9ee4df71-1bf9-4453-9b47-d86dda2949ff" />
+
+
+**Orchestration**
+
 
 
 
