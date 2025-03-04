@@ -180,6 +180,20 @@ These tools allow you not only to schedule and plan for dependencies, but also d
 <img width="780" alt="image" src="https://github.com/user-attachments/assets/1c4e0cc2-42b7-4d6c-a5de-1188236cbf7b" />
 
 
+**Software engineering**
+You need to read and understand code, and write production code that is readable, testable and deployable.
+Today's code is 90% less than 10-20 years ago, but still important to be proficient.
+
+
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/7d6f672c-962e-4cc7-a88c-f23fb9d6612a" />
+
+
+
+
+
+
+
+
 
 
 
