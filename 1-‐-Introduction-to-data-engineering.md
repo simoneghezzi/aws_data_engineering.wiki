@@ -176,6 +176,9 @@ Newer:
 - Prefect
 - Mage 
 
+These tools allow you not only to schedule and plan for dependencies, but also define triggers and decision points:  
+<img width="780" alt="image" src="https://github.com/user-attachments/assets/1c4e0cc2-42b7-4d6c-a5de-1188236cbf7b" />
+
 
 
 
