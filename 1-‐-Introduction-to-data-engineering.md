@@ -197,7 +197,10 @@ You apply ETL and data modeling to serve the data in a star schema.
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/d19760cb-ab42-4e45-a1be-31e9fb8aa0ff" />
 
-
+2 important things to notice:
+1. Apache Spark is used inside **AWS Glue** (which is an ETL tool) to do the data modeling. Spark creates 3 tables and saves them in csv, parquet or other file format into S3.
+2. **Glue crawler** uses Hadoop Hive to automatically allow the data in the files to be queried in SQL from Athena or Redshift. In this case, we use Athena because it's simpler to set up, especially given the one-off nature of the request and the simplicity of the query.
+3. **Terraform** essentially is code that replaces going through the management console and set up the network and instantiating the resources needed.
 
 
 **Data architecture**
