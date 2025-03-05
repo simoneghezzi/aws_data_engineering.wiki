@@ -187,9 +187,15 @@ Today's code is 90% less than 10-20 years ago, but still important to be profici
 
 <img width="1000" alt="image" src="https://github.com/user-attachments/assets/7d6f672c-962e-4cc7-a88c-f23fb9d6612a" />
 
+**Lab exercise**
+You are a data engineer helping a data analyst extract insights from a source system.  
+You apply ETL and data modeling to serve the data in a star schema.  
 
+<img width="415" alt="image" src="https://github.com/user-attachments/assets/9ff66bac-58ef-410a-9d08-a12716b99af3" />
 
+<img width="608" alt="image" src="https://github.com/user-attachments/assets/df3b25d8-4f11-474d-b859-1440ad0a6115" />
 
+<img width="753" alt="image" src="https://github.com/user-attachments/assets/d8b57d00-4654-4302-9ace-6940f2827789" />
 
 
 
