@@ -189,14 +189,18 @@ Today's code is 90% less than 10-20 years ago, but still important to be profici
 
 **Lab exercise**
 You are a data engineer helping a data analyst extract insights from a source system.  
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/9ff66bac-58ef-410a-9d08-a12716b99af3" />
+
 You apply ETL and data modeling to serve the data in a star schema.  
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/df3b25d8-4f11-474d-b859-1440ad0a6115" />
 
-<img width="415" alt="image" src="https://github.com/user-attachments/assets/9ff66bac-58ef-410a-9d08-a12716b99af3" />
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/d19760cb-ab42-4e45-a1be-31e9fb8aa0ff" />
 
-<img width="608" alt="image" src="https://github.com/user-attachments/assets/df3b25d8-4f11-474d-b859-1440ad0a6115" />
 
-<img width="753" alt="image" src="https://github.com/user-attachments/assets/d8b57d00-4654-4302-9ace-6940f2827789" />
 
+
+**Data architecture**
 
 
 
