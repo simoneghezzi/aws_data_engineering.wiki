@@ -205,6 +205,29 @@ You apply ETL and data modeling to serve the data in a star schema.
 
 **Data architecture**
 
+Before the definition, an important caveat: Data architecture does not live in a vacuum: there are no silver bullets, no IT methodologies or playbooks to follow. There are some general principles, but as you can see, they are pretty high level.
+The key idea is that data architecture serves the enterprise architecture and in terms of processes, follows the most other business and IT architectures.
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/2c15e331-2ff0-4876-8d70-1478b54bc8ef" />
+
+You have the architecture of:
+- business processes
+- applications 
+- IT hardware and software (probably the "systems")
+- Data architecture
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/7c2fb49a-7c3a-49bc-964b-93fdb7e97c49" />
+
+**Reversible decisions:**
+Jeff Bezos is credited for creating the distinction between one-way and two-way doors: is the decision reversible? if yes, a company can take much more risks.
+The principle here is to build an architecture made of reversible decisions, or split an irreversible decision into multiple, simpler reversible decisions, so that the company can be more flexible.
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/09e54a67-e18c-4b3b-988c-1b06967a4281" />
+
+When you design a system in a company, the first and most important question is "how does the company communicate"?
+
+
+
 
 
 
