@@ -241,9 +241,10 @@ The data architecture will follow; i.e. if communication across departments is i
 
 
 **9 principles of good architecture**  
-<img width="714" alt="image" src="https://github.com/user-attachments/assets/9d255ff9-89bc-4c44-9178-e8d5ec598524" />
-<img width="1036" alt="image" src="https://github.com/user-attachments/assets/4cd27d13-fc6f-4126-96bd-e78a62469be7" />
+<img width="700" alt="image" src="https://github.com/user-attachments/assets/9d255ff9-89bc-4c44-9178-e8d5ec598524" />
+<img width="700" alt="image" src="https://github.com/user-attachments/assets/4cd27d13-fc6f-4126-96bd-e78a62469be7" />
 
+The Bezos mandate, that systems would communicate only through APIs, and that these APIs should be open to the poutside world, made systems data more stable and predictable, and allowed the birth of **loosely coupled systems**
 
 
 
