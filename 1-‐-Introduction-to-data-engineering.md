@@ -205,8 +205,10 @@ You apply ETL and data modeling to serve the data in a star schema.
 
 **Data architecture**
 
-Before the definition, an important caveat: Data architecture does not live in a vacuum: there are no silver bullets, no IT methodologies or playbooks to follow. There are some general principles, but as you can see, they are pretty high level.
-The key idea is that data architecture serves the enterprise architecture and in terms of processes, follows the most other business and IT architectures.
+**Good data architecture can only happen when it serves the enterprise architecture, which is a broad concept including both business strategy and business processes of a company.**
+Not only that, it should not only react to present changes, but be ready for future business changes that **might** be coming.  
+In terms of process steps, it follows most other business and IT steps and architectures, so it is often considered the last piece.  
+However, not always data can be extracted if the upstream processes do not allow to collect the right data. So often, the data person must request changes to the upstream systems in order to have the right data that can help create business value.  
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/2c15e331-2ff0-4876-8d70-1478b54bc8ef" />
 
@@ -218,17 +220,32 @@ You have the architecture of:
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/7c2fb49a-7c3a-49bc-964b-93fdb7e97c49" />
 
+Another key aspect of data architecture, is that it must always be changing and be ready for the next change. It is not a set up and forget job, or a perfect product that should be admired for its beauty. So the principle of Kent Beck is more than ever important: build (code/architecture) so that it's easy to change. If making a change is difficult, then re-design it so that it becomes simple. In data architecture, 2 elements that allows that are:
+- reversible decisions
+- loosely coupled components
+
+
 **Reversible decisions:**
 Jeff Bezos is credited for creating the distinction between one-way and two-way doors: is the decision reversible? if yes, a company can take much more risks.
 The principle here is to build an architecture made of reversible decisions, or split an irreversible decision into multiple, simpler reversible decisions, so that the company can be more flexible.
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/09e54a67-e18c-4b3b-988c-1b06967a4281" />
 
+
+**Conway's law**  
 When you design a system in a company, the first and most important question is "how does the company communicate"?
 The data architecture will follow; i.e. if communication across departments is intense, a centralized data system will do well (i.e. Inmon); if the opposite is true, a decentralized structure (i.e. Kimball's data marts) might work better.
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/826dc1ca-f021-4c84-b3df-7867763cdcab" />
 <img width="450" alt="image" src="https://github.com/user-attachments/assets/b2b0d49e-9d3e-4451-8c68-3c5fe16b439a" />
+
+
+**9 principles of good architecture**  
+<img width="714" alt="image" src="https://github.com/user-attachments/assets/9d255ff9-89bc-4c44-9178-e8d5ec598524" />
+<img width="1036" alt="image" src="https://github.com/user-attachments/assets/4cd27d13-fc6f-4126-96bd-e78a62469be7" />
+
+
+
 
 
 
