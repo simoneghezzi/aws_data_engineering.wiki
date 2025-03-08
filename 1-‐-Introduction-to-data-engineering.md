@@ -225,6 +225,11 @@ The principle here is to build an architecture made of reversible decisions, or 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/09e54a67-e18c-4b3b-988c-1b06967a4281" />
 
 When you design a system in a company, the first and most important question is "how does the company communicate"?
+The data architecture will follow; i.e. if communication across departments is intense, a centralized data system will do well (i.e. Inmon); if the opposite is true, a decentralized structure (i.e. Kimball's data marts) might work better.
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/826dc1ca-f021-4c84-b3df-7867763cdcab" />
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/b2b0d49e-9d3e-4451-8c68-3c5fe16b439a" />
+
 
 
 
