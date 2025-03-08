@@ -244,7 +244,15 @@ The data architecture will follow; i.e. if communication across departments is i
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/9d255ff9-89bc-4c44-9178-e8d5ec598524" />
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/4cd27d13-fc6f-4126-96bd-e78a62469be7" />
 
-The Bezos mandate, that systems would communicate only through APIs, and that these APIs should be open to the poutside world, made systems data more stable and predictable, and allowed the birth of **loosely coupled systems**
+The Bezos mandate, that systems would communicate only through APIs, and that these APIs should be open to the outside world, made systems data more stable and predictable, i.e. many changes to the source systems would not affect the downstream teams.
+This allowed the birth of **loosely coupled systems**, which means that components can be replaced easily without having to rethink the entire system. This helps reversible decisions.
+
+Other emerging standards:
+- in batch processing, moder DHWs are making it easier and easier to do ELT, which is becoming the norm, i.e. all data from the source system is copied to the data warehouse, and then transformed, including delegating some of the custom transformations to downstream teams, i.e. with DBT or SSIS jobs.
+- **batch is becoming just a special case of streaming**:  the creator of kafka proposed that all data is treated as events, and handled through messages. a batch remains possible by adding, after the message broker (i.e. Kafka) a data processor that can collect several messages together and serve them as batch to any downstream that migght not accept streaming. This step can be performmed using Apache Beam, which is like a scheduler for Flink or Spark to perform such tasks. Kafka can be the central system of the whole company, as you envisioned in the data engineering course.
+
+ 
+ 
 
 
 
