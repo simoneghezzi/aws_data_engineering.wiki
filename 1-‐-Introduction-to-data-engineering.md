@@ -251,7 +251,64 @@ Other emerging standards:
 - in batch processing, moder DHWs are making it easier and easier to do ELT, which is becoming the norm, i.e. all data from the source system is copied to the data warehouse, and then transformed, including delegating some of the custom transformations to downstream teams, i.e. with DBT or SSIS jobs.
 - **batch is becoming just a special case of streaming**:  the creator of kafka proposed that all data is treated as events, and handled through messages. a batch remains possible by adding, after the message broker (i.e. Kafka) a data processor that can collect several messages together and serve them as batch to any downstream that migght not accept streaming. This step can be performmed using Apache Beam, which is like a scheduler for Flink or Spark to perform such tasks. Kafka can be the central system of the whole company, as you envisioned in the data engineering course. [Here](https://www.oreilly.com/radar/questioning-the-lambda-architecture/) is an article by Jay Krebs, co-creator of Kafka, about a possible architecture. I think the downside is that you need to understand the lower level manufacturing process of data, the errors in writing new data, and how to correct them efficiently. 
 
- 
+
+**Choosing the tools:**  
+
+We'll consider a few dimensions:
+- On-premise, cloud, hybrid --> go cloud
+- Monolith vs modular --> go modular
+- Total cost of ownership
+    direct + indirect costs
+    development + operations for year 1, year 2
+    capex vs opex --> the cloud is only opex
+    some risk monetization, i.e. the cost of changing your mind, i.e. barriers to exit, how much does it cost to abandon SAP, or Epic systems?
+    modular reduces such risk, because you can swap just one component that becomes obsolete, think of a LLM today (2025): you know that tomorrow you'll need something different, more specialized, cheaper, etc.
+- Build vs Buy
+  - always choose existing solutions unless the solution doesn't exist. 
+  - **does your team have the bandwidth and capabilities to implement an open source solution?**
+    - yes --> open source
+    - no --> managed open source, or commercial
+  - do you get any advantage by building open source vs managed? saving the licence cost is usually a small fraction of the total cost of ownership
+  - overall, prefer open source or managed open source whenever possible, (why? my interpretation: as it gives you more transparency on the product)
+- Server (i.e. EC2), container or serverless?
+  - Server requires you to manage the Application, Dependencies and OS
+  - Containers, you manage Application and Dependencies --> for heavy workload
+  - Serverless, you manage the Aplication --> good for simple, infrequent events
+  - Recommendation: **Nobody uses EC2 anymore; use serverless and move to containers and Kubernetes when you outgrow serverless**
+
+**Undercurrents to consider when choosing tools**
+
+**Security**
+- Different tools offer different security features; choose tools with strong authentication and best practices.  
+- Only use software from reputable organizations and trusted open-source communities.  
+
+**Data Management**
+- Understand how a tool implements data governance and security against breaches.  
+- Ensure compliance with GDPR and other data privacy regulations.  
+
+**Data Ops**
+- Look for tools with strong automation and monitoring capabilities.  
+- If using a managed service, review the Service Level Agreement (SLA) for reliability and availability guarantees.  
+
+**Data Architecture**
+- Prioritize tools that offer modularity and interoperability with other components.  
+
+**Orchestration**
+- Apache Airflow dominates the field, but the landscape is rapidly evolving—choose based on your specific data architecture needs.  
+
+**Software Engineering**
+- Consider your team’s expertise and bandwidth
+
+
+**AWS well architected** framework
+
+it's a sort of checklist and questions to help you find the best architecture:  
+<img width="1031" alt="image" src="https://github.com/user-attachments/assets/d3c26032-9793-4b69-ba43-ff460b940bea" />
+
+It also includes a **Lens** that focus on a particulal industry or technology; for data engineering, the lens to watch is **data analytics lens.**  
+
+
+
  
 
 
