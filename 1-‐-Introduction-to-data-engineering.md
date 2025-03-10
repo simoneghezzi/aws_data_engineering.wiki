@@ -309,6 +309,34 @@ It also includes a **Lens** that focus on a particulal industry or technology; f
 
 
 
+**AWS Lab**  
+Expand the system built in the previous lab, by making the dashboard available to external clients.
+An EC2 instance has been added already, so that it can serve the dashboard through a web site:  
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/aa731433-4232-4234-942b-045f9d202ecf" />
+
+This follows the principle of the 3-tier architecture, which separates the app in 3 categories:
+- Presentation tier; in this case, whe web page
+- Data tier; in this case, the S3 + database (Athena)
+- Logic tier; in this case, the EC2 instance, where the backend runs and contains the logic, including the code. A broader definition would be the auto-scaling group (which is a group of one or more EC2 instances, depending on the demand) and the load balancer, which routes the request to the right EC2 instance based on workload and availability. 
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/980249d0-f469-46e2-b4d0-2d0ab10aba9a" />
+
+The lab is about making sure that the EC2 instance scales up, is secure, and is efficient.  
+- Cloudshell (i.e. from the console, search for Cloudshell)
+- Install Apache Benchmark --> sudo yum install httpd-tools -y
+- Call the site 7000 times with batches of 50 --> ab -n 7000 -c 50 http://<URL of the site or load balancer>/
+- Auto scaling groups --> Monitoring --> EC2, to check the system performance (AWS CloudWatch, similar to windows task manager)
+- Security: the site is http, so should only be accessible from port 80. Check if calling another port denies access: <URL of the site or load balancer>:90; you see it's open.
+- EC2 --> Security groups --> select the EC2 one and make sure it only accepts traffic from the load balancer; then, open the Load Balancer security group and change the inbound traffic rule to only accept port 80
+- EC2 --> Auto scaling groups --> click the only one --> Edit --> create a launch template version; this will create a new version of the current scaling template
+- select the t3 nano instead of the t3micro, and save
+- auto scaling group --> select the only one --> edit --> change the template version from "1" to "latest (2)", so that it uses the template version you just created
+- EC2 --> terminate the 2 micro instances; this will trigger the generation of the 2 new nano instances (takes 10 minutes)
+- Cloudshell --> repeat the exercise, but now with 1 million calls: http://de-c1w3-alb-252401136.us-east-1.elb.amazonaws.com/
+
+
+
  
 
 
