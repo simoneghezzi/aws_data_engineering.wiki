@@ -325,7 +325,7 @@ This follows the principle of the 3-tier architecture, which separates the app i
 The lab is about making sure that the EC2 instance scales up, is secure, and is efficient.  
 - Cloudshell (i.e. from the console, search for Cloudshell)
 - Install Apache Benchmark --> sudo yum install httpd-tools -y
-- Call the site 7000 times with batches of 50 --> ab -n 7000 -c 50 http://<URL of the site or load balancer>/
+- Call the site 7000 times with batches of 50 --> ab -n 7000 -c 50 <URL of the site or load balancer>
 - Auto scaling groups --> Monitoring --> EC2, to check the system performance (AWS CloudWatch, similar to windows task manager)
 - Security: the site is http, so should only be accessible from port 80. Check if calling another port denies access: <URL of the site or load balancer>:90; you see it's open.
 - EC2 --> Security groups --> select the EC2 one and make sure it only accepts traffic from the load balancer; then, open the Load Balancer security group and change the inbound traffic rule to only accept port 80
@@ -333,7 +333,7 @@ The lab is about making sure that the EC2 instance scales up, is secure, and is 
 - select the t3 nano instead of the t3micro, and save
 - auto scaling group --> select the only one --> edit --> change the template version from "1" to "latest (2)", so that it uses the template version you just created
 - EC2 --> terminate the 2 micro instances; this will trigger the generation of the 2 new nano instances (takes 10 minutes)
-- Cloudshell --> repeat the exercise, but now with 1 million calls: http://de-c1w3-alb-252401136.us-east-1.elb.amazonaws.com/
+- Cloudshell --> repeat the exercise, but now with 1 million calls: ab -n 1000000 -c 200 <URL of the site or load balancer>
 
 
 
