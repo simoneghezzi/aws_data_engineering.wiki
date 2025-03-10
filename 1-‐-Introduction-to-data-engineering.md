@@ -333,7 +333,7 @@ The lab is about making sure that the EC2 instance scales up, is secure, and is 
 - select the t3 nano instead of the t3micro, and save
 - auto scaling group --> select the only one --> edit --> change the template version from "1" to "latest (2)", so that it uses the template version you just created
 - EC2 --> terminate the 2 micro instances; this will trigger the generation of the 2 new nano instances (takes 10 minutes)
-- Cloudshell --> repeat the exercise, but now with 1 million calls: ab -n 1000000 -c 200 <URL of the site or load balancer>
+- Cloudshell --> repeat the exercise, but now with 1 million calls: ab -n 1000000 -c 200 <URL of the site or load balancer> (takes 5 minutes)
 
 
 
