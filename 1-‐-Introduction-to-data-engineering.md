@@ -3,11 +3,18 @@ Data and the data warehouse were seen just as either a byproduct or one of the m
 Over time, as (awareness of) the value of data grew, the role specialized. 
 Today, data engineers are the backbone of every business operation that consumes information; however, they don't get the glory they deserve at the moment. 
 
-The course will focus on the central block and the undercurrents.
+The specialization will focus on the central block and the undercurrents.
 <img width="756" alt="image" src="https://github.com/user-attachments/assets/997c4bb8-e26f-4544-9879-b903a1793976" />
 
 
-*Stakeholders and business value*
+This first course, will introduce you to these topics:  
+
+<img width="778" alt="image" src="https://github.com/user-attachments/assets/051274d5-b7b3-4b32-89ea-eba236501d4b" />
+
+
+
+
+## Week 1: Thinking like a data engineer - Stakeholders and business value
 
 Main stakeholders for a data engineer are those before and after you in the value chain; a good relationship and open communication with both is essential to make a good job:
 
@@ -52,7 +59,7 @@ Here's a framework that you can use to manage any data engineering project:
 
 
 
-**Week 2 - Data lifecycle**
+## Week 2 - Data lifecycle
 
 **Overview**  
 The first step is the **Source systems**, on which you normally have little control or visibility.  
@@ -203,7 +210,7 @@ You apply ETL and data modeling to serve the data in a star schema.
 3. **Terraform** essentially is code that replaces going through the management console and set up the network and instantiating the resources needed.
 
 
-**Data architecture**
+## Week 3: Data architecture
 
 **Good data architecture can only happen when it serves the enterprise architecture, which is a broad concept including both business strategy and business processes of a company.**
 Not only that, it should not only react to present changes, but be ready for future business changes that **might** be coming.  
@@ -334,6 +341,31 @@ The lab is about making sure that the EC2 instance scales up, is secure, and is 
 - auto scaling group --> select the only one --> edit --> change the template version from "1" to "latest (2)", so that it uses the template version you just created
 - EC2 --> terminate the 2 micro instances; this will trigger the generation of the 2 new nano instances (takes 10 minutes)
 - Cloudshell --> repeat the exercise, but now with 1 million calls: ab -n 1000000 -c 200 <URL of the site or load balancer> (takes 5 minutes)
+
+
+
+## Week 4: Practical exercise
+
+Requirements can be seen as a pyramid of needs:
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/e54e2331-d68b-4d1e-9186-0c0e92e14413" />
+
+- Ideally, you want to start from the top, **understand the business goals**, the strategy; talk with the CEO, or the CTO of the company to get a high level understanding of the direction the company is following.
+- then, when you talk with each stakeholders, learn about:
+
+  - the existing solution, the value it delivers, and the limitations and pain points
+  - their goals, i.e. their targets, their challenges
+  - how they would use the new data to reach their goals 
+  - sometimes, evaluation of trade offs is necessary: timeline, budget, scope
+
+- next, translate the business goals into technical requirements. here is an example:  
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/e2dcde6b-100f-429d-b7fe-e557e2297760" />
+
+
+
+
+
+
 
 
 
