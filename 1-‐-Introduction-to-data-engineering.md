@@ -8,10 +8,7 @@ The specialization will focus on the central block and the undercurrents.
 
 
 This first course, will introduce you to these topics:  
-
 <img width="778" alt="image" src="https://github.com/user-attachments/assets/051274d5-b7b3-4b32-89ea-eba236501d4b" />
-
-
 
 
 ## Week 1: Thinking like a data engineer - Stakeholders and business value
@@ -408,11 +405,19 @@ of how many concurrent users you would expect to be serving product recommendati
 Draft pipeline:  
 <img width="700" alt="image" src="https://github.com/user-attachments/assets/c58384cc-7f64-4935-abb6-6bbf2c7b594f" />
 
+**Batch:**
+AWS suggests **AWS Glue ETL** for the ETL and S3. S3 is cheaper than RDS or Redshift.
+
+**Stream:**
+**Kinesis** is Amazon's alternative to Kafka; **Firehose** saves the effort to write code to store the data received by the data comsumer.
+The 2 together provide an end-to-end solution from ingestion to storage in a database or S3.
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/27c37525-bd0f-4dca-8953-77497c1de24a" />
+
+AWS also offers to use a managed version of Kafka though **AWS MSK** (Managed Streaming for Apache Kafka), if you are familiar with kafka already.
 
 
 
 
- 
 
 
 
