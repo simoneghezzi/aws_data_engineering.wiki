@@ -362,8 +362,57 @@ Requirements can be seen as a pyramid of needs:
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/e2dcde6b-100f-429d-b7fe-e557e2297760" />
 
 
+***
+
+**Exercise: translate conversation into requirements and solution for a recommender system**
+
+Can you tell me more about your work so far on this project?  
+- input: table with product purchases with product and customer features
+- vector embedding of each product-customer combination to find similarities
+- output is a list of product ids
 
 
+So, you’ve already got something up and running? --> prototype  
+- yes with partial data
+- needs more work to finalize it
+- needs to tell how often re-training is needed
+
+
+format and structure you need for the training data?
+- one table
+- “customer number”, “credit limit", "city", “postal code”, and "country". And then there’s also a set of product features, including “product code”, "quantity in stock", "buy price”, "msrp", "product line", and "product scale".
+- output: rating 1-5 for the product
+
+re-training how often?	
+- once a week maybe less frequent
+- needs monitoring model output
+- would be great if, in addition to serving recommendations on the platform, all the model output could be automatically saved for later analysis.
+- for each re-training, will need new batch of training data and possibly in a modified format if we have new product or user features we want to incorporate. 
+
+
+how you’re expecting the recommender model will be used in production?
+- input: user info + browsed product + shopping cart
+
+
+How fast will the system need to generate recommendations?
+- 1-2 seconds
+
+how long does it take to actually run the model and generate recommendations?
+- a few milliseconds
+- the platform records data of online users in an event log
+- assuming the sales platform delivers data in less than a second, another second is left for the roundtrip: ingest transform serve data to the model, return the recommended list to the platform
+
+of how many concurrent users you would expect to be serving product recommendations to?
+- now spikes of 10k concurrent, will scale as the company grows
+
+Draft pipeline:  
+<img width="700" alt="image" src="https://github.com/user-attachments/assets/c58384cc-7f64-4935-abb6-6bbf2c7b594f" />
+
+
+
+
+
+ 
 
 
 
@@ -385,6 +434,7 @@ Requirements can be seen as a pyramid of needs:
 
 
    
+
 
 
 
