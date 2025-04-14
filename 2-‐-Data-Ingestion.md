@@ -6,7 +6,7 @@ Data sources can be of 3 types:
 
 - **NO SQL databases**: created by google and amazon to handle the huge volumns of the internet, addressing the limitations of relational databases. They trade strong consistency, ACID compliance and analysis, with speed. They are perfect for caching data during a site visit, for logging, or to serve updates in social media platforms, where having a little inprecision (= eventual consistency) is fine. However, these would not work in a bank or ecommerce payment systems, where you need to be very precise.
 
-**ACID:**
+**ACID:**  
 Although no sql databases don't come ACID compliant out of the box, you can still obtain full or partial ACID compliance, with additional work and configuration. Besides that, relaxing some of these can give you more speed, but with risks that need to be evaluated:
 - Atomicity: defined sets of transactions are treated as one: either all complete or none of them
 - Consistency: this is **not** the strong vs. eventual consistency. This is about respecting the database constraints, i.e. stock level for an item cannot go below zero.
