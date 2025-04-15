@@ -25,7 +25,25 @@ It is a cheap storage, scales infinitely, is redundant, and is typically used in
 ### Streaming
 
 The easiest form of streaming is a log, initially a byproduct of systems and application functioning, used for debugging, today a source of insights about health of a system, cybersecurity, user behavior patterns, or other insights.
- 
+  
+More in general, 3 concepts for streaming:
+- Event
+- Message: a record of information about an event, with a timestamp and some information on that event. it's **1 row of a table**.
+- Stream: a sequence of messages  
+  
+Messages and events are often used interchangeably.
+  
+Given this input, you can process such streams in 2 ways:  
+- collect them and process them in groups (**batch processing**)  
+- process them as they come (**event router / streaming broker**)  
+
+A streaming broker sits between an event producer and an event consumer and the 3 form a so-called **streaming system**.  
+It de-couples communication between consumers and producers.  
+Note that you can have one or more event produces and consumers.  
+There are 2 types of streaming systems:
+- message queue (AWS SQS): simpler, delivers messages FIFO and then deletes them.
+- Streaming platform (Kafka, Kinesis): more advanced, delivers messages to the right consumer and keeps track in case re-run is needed. it In other words, it's an append-only log with persistent data.
+
 
 
 
