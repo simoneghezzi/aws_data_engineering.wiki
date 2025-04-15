@@ -16,9 +16,16 @@ Data sources can be of 3 types:
   > - Isolation: concurrent transactions, happening at the same time, are still processed in sequence and separately, meaning that they respect a queue. i.e. if you have 10 items for some product, and you receive 2 orders for 7 each at the same time, the second order will fail because the remaining quantity is 3 and the order violates the consistency rule, that stock cannot go below zero.
   > - Durability: once the transaction is complete, it will stay, even if the database crashes or loses power. this means that the transaction is written to disk and then you receive the message that it is "done".   
     
-### Files
-  
+### Files: Object storage
 
+S3 is the most typical, it is very flexible and receives all kind of files, csv, json, text, audio, video, binary.
+Each object has a unique identifier (UUID); objects are immutable, but can be versioned, so that the same UUID can point to a newer version.
+It is a cheap storage, scales infinitely, is redundant, and is typically used in data lakes and lakehouses. 
+  
+### Streaming
+
+The easiest form of streaming is a log, initially a byproduct of systems and application functioning, used for debugging, today a source of insights about health of a system, cybersecurity, user behavior patterns, or other insights.
+ 
 
 
 
