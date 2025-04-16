@@ -46,7 +46,12 @@ Note that you can have one or more event produces and consumers.
 There are 2 types of streaming systems:
 - message queue (AWS SQS): simpler, delivers messages FIFO and then deletes them.
 - Streaming platform (Kafka, Kinesis): more advanced, delivers messages to the right consumer and keeps track in case re-run is needed. it In other words, it's an append-only log with persistent data.
-
+  
+### Connecting to source systems
+  
+One of the main issues here is establishing the connection itself.  
+Here we go through the main reasons why there might be connection issues: IAM and network.
+  
 
 
 
