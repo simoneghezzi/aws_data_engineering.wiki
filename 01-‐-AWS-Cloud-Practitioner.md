@@ -177,6 +177,55 @@ Multiple EC2 instances can connect to it simultaneously (unlike EBS).
 It’s a Linux file system.  
 Also, unlike EBS, it must not be in the same availability zone as the EC2 instances; however, it must be in the same region as the EC2 instances accessing it.  
   
+### Databases  
+  
+AWS supports Oracle, Microsoft, Postgres and more.
+You can migrate one of these from premises to EC2 using **lift-and-shift** migration (= as-is, copy-paste migration).  
+
+The second option is using **Amazon Database Migration Service** (DMS): 
+- Source db remains fully operational during migration
+- Database can be of the same type or even different types, in which case DMS converts schema and code through the AWS schema conversion tool.
+It mirrors your on-premises environment and keeps your control as it is on-premises.
+
+Another alternative is to use a more managed service such as **Amazon Relational Database Service** (RDS), which supports the same databases above and offers:
+- Automated patching
+- Backup, reduncancy
+- Failover, disaster recovery
+While still ensuring ownership on:
+- Schema
+- Data 
+- Network 
+
+So i.e. you have RDS for MySQL, which offers the same as MySQL with the features above. This allows to replicate the high level of control of the on-premises experience, and has some automations but still several manual management tasks.  
+  
+Another product, the next step in automation, is **Amazon Aurora**:
+- Compatible with MySQL and PostgreSQL, offers the benefits of RDS + is faster that MySQL and Postgres.
+- If supports up to 15 read replicas, or read-only copies so that users can query concurrently and not wait.
+- Continuous backup to S3, versioning (point-in-time recovery).
+- Has a serverless option, so if you want it’s all automatic.  
+  
+Another one is Amazon **DynamoDB**:  
+No-SQL, serverless. It’s a key-value store, milliseconds response time, highly scalable.  
+Sarebbe servito all’INPS  
+  
+Amazon’s take on SQL vs no-SQL: Relational is for analytics when you need to join tables with some minimum complexity.  
+No-SQL is for everything else because it’s cheaper and faster. When you need one table only, no matter how big, you go no-SQL, they say.  
+  
+**Amazon Redshift**  
+This is Amazon’s Data warehousing as a service.  
+Their take is that it’s different to look at data now, i.e. real time, than looking about data in the past.  
+DWH is for the past, not the present.  
+  
+Other database types:  
+- Amazon DocumentDB (compatible with Mongo)
+- Amazon Neptune (Graph, for social networks and recommendation engines, fraud detection, etc.)
+- Amazon Quantum Ledger Database (QLDB): immutable records for compliance (supply chain tracking, banking or financial records, )
+- Amazon Managed Blockchain (same as above but de-centralized)  
+  
+Additionally, AWS offers caching services (Elasticache, DynamoDB accelerator) to make databases faster if needed.  
+  
+
+  
 
 
 
