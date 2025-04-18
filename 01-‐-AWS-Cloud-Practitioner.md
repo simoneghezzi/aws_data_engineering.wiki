@@ -115,23 +115,23 @@ Interfaces can be:
   
 ### Networking  
   
-All EC2 instances, ELB, Aurora, Redshift must be inside a Virtual Private Cloud (VPC).
+All EC2 instances, ELB, Aurora, Redshift must be inside a **Virtual Private Cloud** (VPC).
 This is not the case for S3, DynamoDB, Lambda and SNS that are outside.
-Each resource in the VPC is contained into a Subnet with its own IP address; you can put more resources in the same subnet; each subnet can be open to the Internet or private.  
+Each resource in the VPC is contained into a **Subnet** with its own IP address; you can put more resources in the same subnet; each subnet can be open to the Internet or private.  
    
 In your business, you might have a front-end interacting with customers, and a back end that manages i.e. data or other processes that you might not want users to access.
 In AWS, you have virtual private clouds (VPC) that are essentially a private network inside of AWS. Think of it like a fortress inside a bigger territory, with subnets that can be public (i.e. your website) or private (i.e. your database with customers data). Each subnet can contain one or more EC2 instances and can have one (or more) IP address.  
   
-You probably want customers to access the website, but i.e. only the website can query the database with data.
+You probably want customers to access the website, but i.e. only the website can query the database with data.  
 
 A VPC can also either be open to the internet, with an **Internet Gateway** to interact with the outside world, or it can only approve traffic from a pre-approved network, not the internet; in this case the gateway is called _Virtual Private Gateway_ and it refuses all Internet traffic and only allows connections from an approved network; it is in fact an encrypted VPN connection to your company internal Network or data center.
 If you have special regulatory or performance requirements, you can even rent a dedicated fiber line through _AWS Direct Connect_, that connects your data center with the VPC within AWS. 
   
-In terms of security checks, there are 3 security checkpoints related to VPC:
-1. VPC Internet Gateway (or Virtual Private Gateway)
-2. Subnet  
+**In terms of security checks, there are 3 security checkpoints related to VPC:**
+1. **VPC Internet Gateway (or Virtual Private Gateway)**
+2. **Subnet**  
     every packet entering or exiting a subnet is checked for its identity in a stateless manner, through a list of admitted sources or a blacklist of prohibited sources (Network access control list or ACL), similar to a simple passport control.
-3. EC2 Instance  
+3. **EC2 Instance**  
     within the subnet, there’s another security checkpoint when entering the EC2 instance. Multiple instances might have different access rules or ports. Security groups, a stateful check that recognizes the packets that leave the instance and automatically lets the responses to that packet in. By default, it does not allow any incoming traffic, all ports are closed (exit is always open instead). 
   
 ![image](https://github.com/user-attachments/assets/5ab6bfd3-8287-4c4d-ae9e-6c0e7ec3210d)  
