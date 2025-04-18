@@ -54,7 +54,7 @@ There are 2 types of streaming systems:
 One of the main issues here is establishing the connection itself.  
 Here we go through the main reasons why there might be connection issues: IAM and network.
 - With IAM, make sure you check that, for each step of the process, the resource has access to the other resource it might need to interact with.
-- With network, remember there are multiple network layers, i.e. VPC, subnet, etc.  
+- With network, remember there are multiple network layers, i.e. VPC, subnet, EC2 --> [refresher]([Go to Networking](https://github.com/simoneghezzi/aws_data_engineering/wiki/01-%E2%80%90-AWS-Cloud-Practitioner-Essentials#networking))
 
 
 
