@@ -130,8 +130,8 @@ Each resource in the VPC is contained into a **Subnet** with its own IP address;
 In your business, you might have a front-end interacting with customers, and a back end that manages i.e. data or other processes that you might not want users to access.
 In AWS, you have virtual private clouds (VPC) that are essentially a private network inside of AWS. Think of it like a fortress inside a bigger territory, with subnets that can be public (i.e. your website) or private (i.e. your database with customers data). Each subnet can contain one or more EC2 instances and can have one (or more) IP address.  
   
-You probably want customers to access the website, but i.e. only the website can query the database with data.  
-
+You probably want customers to access the website, but i.e. only the website can query the database with data, or, today's standard, protect the EC2 and database, and only have the load balancer in the public subnet.
+  
 A VPC can also either be open to the internet, with an **Internet Gateway** to interact with the outside world, or it can only approve traffic from a pre-approved network, not the internet; in this case the gateway is called _Virtual Private Gateway_ and it refuses all Internet traffic and only allows connections from an approved network; it is in fact an encrypted VPN connection to your company internal Network or data center.
 If you have special regulatory or performance requirements, you can even rent a dedicated fiber line through _AWS Direct Connect_, that connects your data center with the VPC within AWS. 
   
