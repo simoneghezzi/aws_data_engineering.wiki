@@ -253,10 +253,10 @@ The last concept is role (IAM role): a bunch of temporary permissions associated
 AWS provides SSO, i.e. uses your company login for AWS as well. It calls it identity federation.  
   
 When the use of AWS grows in a company, multiple clouds can be generated, it can become chaotic very quickly.  
-AWS organizations helps you manage this complexity of multiple AWS accounts.  
+_AWS organizations_ helps you manage this complexity of multiple AWS accounts.  
 One feature is Service Control Policy (SCP), where you can manage each and every single AWS API that a user or an organization unit has access to.  
   
-In terms of compliance, AWS offers several pre-built reports and guidelines to help you be compliant with several authorities. AWF Artifact collects knowledge and reports on compliance.   
+In terms of compliance, AWS offers several pre-built reports and guidelines to help you be compliant with several authorities. _AWF Artifact_ collects knowledge and reports on compliance.   
   
 **DDoS – Distributed denial of service**  
 These attacks try to overwhelm your system to the point that it cannot provide service to your customers. It’s distributed because only multiple machines working together can cause it. AWS is well protected against those.  
@@ -264,20 +264,20 @@ These attacks try to overwhelm your system to the point that it cannot provide s
 AWS encrypts data both at rest and in transit. At rest means on S3, or database, etc.  
 In transit means when it leaves the AWS cloud, i.e. when a SQL client on a laptop queries a database on AWS, Amazon uses SSL (secure socket layer) which encrypts data.  
    
-Amazon Inspector analyzes your cloud for security issues and proposes solutions.  
-Amazon GuardDuty analyzes traffic to monitor for any anomaly.  
+_Amazon Inspector_ analyzes your cloud for security issues and proposes solutions.  
+_Amazon GuardDuty_ analyzes traffic to monitor for any anomaly.  
   
   
 ***  
   
 ### Monitoring  
   
-AWS has tools for monitoring operations: Cloud Watch monitors in real time things like CPU utilization in the EC2 instances, you can create thresholds for metrics that trigger alarms, it has a dashboard feature that allows to group metrics together.
+AWS has tools for monitoring operations: **Cloud Watch** monitors in real time things like CPU utilization in the EC2 instances, you can create thresholds for metrics that trigger alarms, it has a dashboard feature that allows to group metrics together.
 This can reduce MTTR (mean time to resolution of cloud issues) and TCO (total cost of ownership).  
   
-CloudTrail is an auditing tool. Since AWS is all APIs, everything is an API request. Every request made to AWS gets logged into the CloudTrail engine, who, when, ip address, tool used and request result.  
+_CloudTrail_ is an auditing tool. Since AWS is all APIs, everything is an API request. Every request made to AWS gets logged into the CloudTrail engine, who, when, ip address, tool used and request result.  
   
-AWS Trusted Advisor is an automated advisor that advises on how to be more efficient, more secure, or to save money, based on industry best practices.   
+_AWS Trusted Advisor_ is an automated advisor that advises on how to be more efficient, more secure, or to save money, based on industry best practices.   
 It checks your account based on 5 pillars:  
 - Cost optimization
 - Performance
@@ -299,15 +299,15 @@ Trusted advisor is only partially available for Basic and Developer support plan
   
 **Pricing**  
 Many AWS services offer a free tier, which can be permanent (up to a number of calls), 12 months. An organization can receive a single bill that has detail of each account.  
-AWS Budgets allows you to set custom budgets and receive a notification when you reach i.e. 80% of limits.  
-AWS Cost Explorer allows to analyze how you spend money on AWS, with 12 months of history. You can tag your resources and do analysis by tag.  
+**AWS Budgets** allows you to set custom budgets and receive a notification when you reach i.e. 80% of limits.  
+**AWS Cost Explorer** allows to analyze how you spend money on AWS, with 12 months of history. You can tag your resources and do analysis by tag.  
   
 **Support**  
-- Every customer gets free Basic support. 24/7 CS, documentation, limited Trusted Advisor.
-- Developer support: basic support + email access to CS with response within 24 hours, 12 if system is impaired.
-- Business support: Dev support + phone access to CS, 4 hours is system impaired, one hour is system is down + full Trusted Advisor
-- Enterprise support on ramp: Business support + 30 minutes response time for business critical workloads + pool of Technical Account Managers (TAM)
-- Enterprise support: Business support + 15 minutes response time for business critical workloads + designated (but not dedicated) Technical Account Managers (TAM).
+- Every customer gets free _Basic support_. 24/7 CS, documentation, limited Trusted Advisor.
+- _Developer support_: basic support + email access to CS with response within 24 hours, 12 if system is impaired.
+- _Business support_: Dev support + phone access to CS, 4 hours is system impaired, one hour is system is down + full Trusted Advisor
+- _Enterprise support on ramp_: Business support + 30 minutes response time for business critical workloads + pool of Technical Account Managers (TAM)
+- _Enterprise support_: Business support + 15 minutes response time for business critical workloads + designated (but not dedicated) Technical Account Managers (TAM).
   
 TAMs provide troubleshooting plus i.e. provide well architected review, using the well architected framework, or operations review, etc.  
   
@@ -330,32 +330,32 @@ Technical:
 - Security (i.e. IAM, who gets access to what)
 - Operations  
   
-These inputs are used to build the AWS CAF action plan which helps you through the process.  
+These inputs are used to build the _AWS CAF action plan_ which helps you through the process.  
   
 When you migrate, for every software that your company runs, you can choose between 6 R’s (6 options):  
-1. Re-hosting = lift and shift: no changes, just mirror them on AWS. This is the easiest and leaves re-engineering for a later stage of never.
-2. Re-platforming: a few cloud optimizations but no code changes.
-3. Retire: retire the applications that are no longer used, usually up to 10-20% of all company apps.
-4. Retain: some apps could be retired in a few months. In this case you keep them on premises until they are retired.
-5. Repurchasing: i.e. moving from a legacy software to new one, i.e. from old CRM to Salesforce or from old database vendor to cloud native database.
-6. Refactoring: you write new code.  
+1. **Re-hosting** = lift and shift: no changes, just mirror them on AWS. This is the easiest and leaves re-engineering for a later stage of never.
+2. **Re-platforming**: a few cloud optimizations but no code changes.
+3. **Retire**: retire the applications that are no longer used, usually up to 10-20% of all company apps.
+4. **Retain**: some apps could be retired in a few months. In this case you keep them on premises until they are retired.
+5. **Repurchasing**: i.e. moving from a legacy software to new one, i.e. from old CRM to Salesforce or from old database vendor to cloud native database.
+6. **Refactoring**: you write new code.  
   
-AWS Snow Family is a family of devices to ease data transfer instead of moving data on the Internet  
-- AWS Snow Cone, 8TB of data and edge computing (EC2). You can order from the management console, gets shipped to you, you copy your data, ship back to Amazon, they copy it on an S3 on your account.
-- AWS Snowball Edge, designed for capturing data streaming and can compress data. Can be storage optimized (80 TB) or compute optimized.
-- AWS Snowmobile is an escorted truck that is driven to you and can attach to your server like a new network server. Can hold up to 100 PB (100.000 TB).
+**AWS Snow** Family is a family of devices to ease data transfer instead of moving data on the Internet  
+- _AWS Snow Cone_, **8TB** of data and edge computing (EC2). You can order from the management console, gets shipped to you, you copy your data, ship back to Amazon, they copy it on an S3 on your account.
+- _AWS Snowball Edge_, designed for capturing data streaming and can compress data. Can be storage optimized (**80 TB**) or compute optimized.
+- _AWS Snowmobile_ is an escorted truck that is driven to you and can attach to your server like a new network server. Can hold up to 100 PB (**100.000 TB**).
   
 
 **Machine learning**  
-Amazon SageMaker offers a variety of tools including pre-trained models etc.
-Amazon Augmented AI (A2I), Amazon Lex (Alexa) to build chatbots, Amazon Textracts to extract text from documents, AWS DeepRacer to experiment with reinforcement learning, AWS Ground Station lets you rent a satellite.  
+**Amazon SageMaker** offers a variety of tools including pre-trained models etc.
+_Amazon Augmented AI (A2I), Amazon Lex (Alexa)_ to build chatbots, _Amazon Textracts_ to extract text from documents, _AWS DeepRacer_ to experiment with reinforcement learning, _AWS Ground Station_ lets you rent a satellite.  
 
 
 
 
 **Architecture**    
 How do you know if your architecture is good?  
-AWS Well Architected Framework allows you to evaluate your architecture on a few dimensions:  
+**AWS Well Architected Framework** allows you to evaluate your architecture on a few dimensions:  
 - Operational excellence, deliver value and optimize processes.
 - Security, data integrity, using encryption.
 - Reliability, recovery from failures
