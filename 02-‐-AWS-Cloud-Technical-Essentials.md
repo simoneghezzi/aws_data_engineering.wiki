@@ -14,7 +14,7 @@ We will build an employee directory, with the following architecture:
 AWS starts from the **Management console**; from there, you can search for the services you need.
 When you work with the cloud, **always check which region you are in**, i.e. if you don't find an EC2 or something, you might be in the wrong region.
 
-**IAM**
+### IAM
 
 First things first, as soon as you create a AWS account, enable MFA for the root user and create other users for your daily tasks, including administrative tasks. Do not use the root user on a daily basis, but only when strictly necessary. This mitigates risk for your account.
 
@@ -22,7 +22,7 @@ First things first, as soon as you create a AWS account, enable MFA for the root
 Applications, such as EC2, can have **IAM roles**, like temporary access to a defined set of set of IAM policies, which will be revoked  after a defined period of time, i.e. when the task or project is complete. These roles allow i.e. an EC2 instance to access S3 or a database, or a user to kind of bypass the login step when logging in from another AWS cloud.
 
 
-**Compute**
+### Compute
 
 The basic service is **EC2**, a virtual machine, but containers and lambda are both serverless and have been added more recently: lambda for small (i.e. runtime <15 mins) programs written in pyton or other languages, containers for off-the-shelf applications.  
 
@@ -50,7 +50,7 @@ It is preferrable to the EC2 instance especially for **infrequent triggers**, so
 Here's a video of how to create an EC2 instance **ADD VIDEO TO S3**
 
 
-**Networking**  
+### Networking 
 
 While a Lambda function doesn't need a VPC, when you launch an EC2 instance, it comes with a network around it, like walls protecting a computer.  
 AWS creates a VPC for you automatically. However, we will now learn how to build a VPC tailored for our needs and with increased security compared to the default VPC.  
@@ -93,7 +93,7 @@ How to set up a security group:  **add video security groups**
 How to set up an ACL:  **add video ACLs**
 
 
-**Storage**
+### Storage
 
 Storage can be of 3 types:
 
@@ -112,7 +112,7 @@ Storage can be of 3 types:
 **S3 installation video**
 
 
-**Databases**
+### Databases
 
 You can install your favorite database on EC2, or use a managed database like RDS, which takes care of everything apart from building and querying data in it. You can create 2 DB instances in different AZs and it will keep the 2 in sync automatically.
 RDS is an AWS managed version of SQL server, My Sql, Posgres. It charges per hour, including when idle.
@@ -142,7 +142,7 @@ Un breve riassunto di cosa vuol dire ACID, finalmente spiegato bene da chatGPT:
 
 
 
-**Monitoring**
+### Monitoring
 
 Now that you've built the app, you want to monitor it's adoption and eventually scale up or down.  
 
@@ -162,7 +162,7 @@ The load balancer listens for and receives i.e. http requests, selects the recei
 **Video load balancer**
 
 
-**Serverless**
+### Serverless
 
 The same application that we built in this course, can be built more easily using lambda:
 
@@ -171,7 +171,7 @@ The same application that we built in this course, can be built more easily usin
 Not how you don't need to create VPC, security groups, load balancers, etc. because the networking part is taken care of.
 
 
-**Amazon Bedrock and Amazon Q**
+### Amazon Bedrock and Amazon Q
 
 Bedrock gives you access to LLMs. ALlows to fine tune a model or add repositories of company data to improve responses throug RAG.  
 Q is a chatbot powered by Bedrock, so it's like AWS' chatGPT, specialized in AWS questions.  
