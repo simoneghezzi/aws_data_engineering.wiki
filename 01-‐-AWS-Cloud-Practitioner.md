@@ -28,9 +28,9 @@ Benefits:
 - Scale up or down within minutes, i.e. add/remove VMs (horizontal scaling = scale out) or make them smaller or larger i.e. RAM, CPU, HDD, network bandwidth (vertical scaling = scale up).
 - This scaling can also be set to be automatic (Amazon auto-scaling).
 
-EC2 runs on a virtualization technology called multitenancy: you share a server with other users, your provisioned instance = virtual machine shares the server with other virtual machines.
+EC2 runs on a virtualization technology called multitenancy: you share a server with other users, your provisioned **instance = virtual machine** shares the server with other virtual machines.
 
-The hypervisor coordinates resources among virtual machines and isolates them from each other.
+The **hypervisor** coordinates resources among virtual machines and isolates them from each other.
 
 - OS: Windows or Linux
 - Networking: public/private, which type of requests are accepted, etc.
