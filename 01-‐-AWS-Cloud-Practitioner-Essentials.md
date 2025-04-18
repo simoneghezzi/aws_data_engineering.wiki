@@ -92,28 +92,27 @@ AWS does not automatically run your EC2 instances in multiple zones, you must ma
 When your data center is not next to your customers, you can use caching, delivered through _Content Delivery Networks_ (CDN). They are commonly used, Netflix is maybe the most famous example, they used ISPs (Internet service providers) as CDNs. Amazon’s CDN is called _Amazon Cloud Front_. The caching sites are called Edge locations and are independent from AZs or Regions. i.e. one data center in a region can deliver to different edge locations around the world.  
 These edge locations also provide DNS service (_Amazon Route 53_) and can be installed on the customer premises (_Amazon Outposts_).  
   
-**Provisioning AWS services**  
+### Provisioning AWS services  
   
 As mentioned, in AWS everything is an API call.  
 Interfaces can be:
-    - AWS management console
-        - Easier, intuitive, for learning
-        - Very manual intensive, easy to make mistakes
+- AWS management console  
+    - Easier, intuitive, for learning
+    - Very manual intensive, easy to make mistakes
 
-    - AWS CLI (command line interface)
-        - For repetitive tasks, routine tasks
+- AWS CLI (command line interface)
+    - For repetitive tasks, routine tasks
 
-    - AWS SDKs (software development kits)
-        - To access AWS directly from programming languages, i.e. Python in VS code.
+- AWS SDKs (software development kits)
+    - To access AWS directly from programming languages, i.e. Python in VS code.
 
-    - Other tools:
-        - Amazon Elastic Beanstalk
-            - Allows to configure a full EC2 package in the same command, i.e. EC2 instances, scaling, load balancer etc.
-            - Like a grouper of several commands to create an EC2 instance in one command.
+- Other tools:
+    - Amazon Elastic Beanstalk
+        - Allows to configure a full EC2 package in the same command, i.e. EC2 instances, scaling, load balancer etc.
+        - Like a grouper of several commands to create an EC2 instance in one command.
         - AWS Cloud Formation
-            - Infrastructure as a service, you can set up the full cloud in one command, i.e. not only for EC2 but also storage, databases, analytics, ML, etc.
-
-            - JSON / YAML to ask what you want, and AWS deals with the details.
+        - Infrastructure as a service, you can set up the full cloud in one command, i.e. not only for EC2 but also storage, databases, analytics, ML, etc.
+        - JSON / YAML to ask what you want, and AWS deals with the details.
   
 ***  
   
