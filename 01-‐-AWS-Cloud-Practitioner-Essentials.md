@@ -92,8 +92,9 @@ AWS does not automatically run your EC2 instances in multiple zones, you must ma
 When your data center is not next to your customers, you can use caching, delivered through _Content Delivery Networks_ (CDN). They are commonly used, Netflix is maybe the most famous example, they used ISPs (Internet service providers) as CDNs. Amazon’s CDN is called _Amazon Cloud Front_. The caching sites are called Edge locations and are independent from AZs or Regions. i.e. one data center in a region can deliver to different edge locations around the world.  
 These edge locations also provide DNS service (_Amazon Route 53_) and can be installed on the customer premises (_Amazon Outposts_).  
   
-### Provisioning AWS services  
+***
   
+### Provisioning AWS services  
 As mentioned, in AWS everything is an API call.  
 Interfaces can be:
 - AWS management console  
