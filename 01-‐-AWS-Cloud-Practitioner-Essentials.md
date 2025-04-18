@@ -1,4 +1,4 @@
-Below are my notes taken from the course "AWS Cloud Practitioner" on the AWS website.  
+Below are my notes taken from the course [AWS Cloud Practitioner Essentials](https://www.coursera.org/learn/aws-cloud-practitioner-essentials) on Coursera.  
   
 ***
   
