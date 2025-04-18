@@ -80,6 +80,46 @@ With Lambda, you put your code into a so-called lambda function (the serverless 
   
 Instead, if you use **containers**, Amazon offers 2 (Docker) container orchestration tools, one based on Amazon orchestration, ECS (Elastic container service), one based on Kubernetes (EKS). For both options you can choose to run them on EC2 or on serverless. In this case, the serverless is not called AWS Lambda, but AWS Fargate, which does the same, serverless.  
   
+![image](https://github.com/user-attachments/assets/eb2dffa1-b802-4d08-8358-ae033e854b50)  
+  
+**Availability zones**  
+  
+AWS cloud is redundant and has several data centers in every region, with the goal to achieve high availability without the data leaving that region (compliance).
+If you can be flexible with regions, you want the data center to be the closest possible to your users (proximity).  
+Moreover, some features are available only in some regions, and pricing is different in different regions, depending on costs related to that region.  
+A region is usually a state or a region within a state (i.e. north California, Switzerland, etc.). **In every region, there are multiple data centers, called Availability Zones (AZ)**; each availability zone is one or a group of data centers located next to each other. Each availability zone is built at least 10 miles far from the closest next availability zone, so that if a natural disaster hits one zone, the others should be safe. It is a fully isolated portion of the AWS global infrastructure.  
+AWS does not automatically run your EC2 instances in multiple zones, you must manage this on your own, i.e. running 2+ instances in different AZs. Instead, some amazon services like the previously discussed load balancer, run at regional level, across availability zones.  
+  
+**Caching**
+
+When your data center is not next to your customers, you can use caching, delivered through Content Delivery Networks (CDN). They are commonly used, Netflix is maybe the most famous example, they used ISPs (Internet service providers) as CDNs. Amazon’s CDN is called Amazon Cloud Front. The caching sites are called Edge locations and are independent from AZs or Regions. i.e. one data center in a region can deliver to different edge locations around the world.  
+These edge locations also provide DNS service (Amazon Route 53) and can be installed on the customer premises (Amazon Outposts).  
+  
+**Provisioning AWS services**  
+  
+As mentioned, in AWS everything is an API call.  
+Interfaces can be:
+    - AWS management console
+        - Easier, intuitive, for learning
+        - Very manual intensive, easy to make mistakes
+
+    - AWS CLI (command line interface)
+        - For repetitive tasks, routine tasks
+
+    - AWS SDKs (software development kits)
+        - To access AWS directly from programming languages, i.e. Python in VS code.
+
+    - Other tools:
+        - Amazon Elastic Beanstalk
+            - Allows to configure a full EC2 package in the same command, i.e. EC2 instances, scaling, load balancer etc.
+            - Like a grouper of several commands to create an EC2 instance in one command.
+        - AWS Cloud Formation
+            - Infrastructure as a service, you can set up the full cloud in one command, i.e. not only for EC2 but also storage, databases, analytics, ML, etc.
+
+            - JSON / YAML to ask what you want, and AWS deals with the details.
+
+
+
 
 
 
