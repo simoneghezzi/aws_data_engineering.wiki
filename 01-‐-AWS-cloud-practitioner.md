@@ -12,6 +12,7 @@ Cloud services basics cover:
 - Network security
 
 This later evolved into more complex services such as:
+- Serverless
 - Blockchain
 - AI
 - Robot development platforms
