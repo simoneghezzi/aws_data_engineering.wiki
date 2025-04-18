@@ -1,3 +1,5 @@
+### Week 1
+
 Data sources can be of 3 types:
   
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/6e9a3ced-9d58-484f-b6ad-909004e82f62" />
@@ -51,7 +53,9 @@ There are 2 types of streaming systems:
   
 One of the main issues here is establishing the connection itself.  
 Here we go through the main reasons why there might be connection issues: IAM and network.
-  
+- With IAM, make sure you check that, for each step of the process, the resource has access to the other resource it might need to interact with.
+- With network, remember there are multiple network layers, i.e. VPC, subnet, etc.  
+
 
 
 
