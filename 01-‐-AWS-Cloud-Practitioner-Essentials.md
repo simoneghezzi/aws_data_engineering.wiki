@@ -124,7 +124,7 @@ Interfaces can be:
 ### Networking  
   
 All EC2 instances, ELB, Aurora, Redshift must be inside a **Virtual Private Cloud** (VPC).
-In contract, services like S3, DynamoDB, Lambda and SNS don't need a VPC.
+In contrast, services like S3, DynamoDB, Lambda and SNS don't need a VPC.
 Each resource in the VPC is contained into a **Subnet** with its own IP address; you can put more resources in the same subnet; each subnet can be open to the Internet or private.  
    
 In your business, you might have a front-end interacting with customers, and a back end that manages i.e. data or other processes that you might not want users to access.
