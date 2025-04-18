@@ -58,15 +58,16 @@ Pricing models play between variable and fixed costs:
 - Dedicated hosts: the machine is only for you.
 
 
-Amazon offers a load balancer called ELB (Elastic Load Balancer) that essentially acts as a front-end URL and manages the workload across the backend instances automatically.
+Amazon offers a **load balancer** called ELB (Elastic Load Balancer) that essentially acts as a front-end URL and manages the workload across the backend instances automatically.
 Does not create and delete instances based on the workload, but it slows down requests so that each machine only receives as many requests as it can handle.
 
-Another service is AWS SQS (Simple Queue Service): messaging/queuing, like Kafka, but for communication between applications. 
+Another service is AWS SQS (Simple Queue Service): **messaging/queuing**, like Kafka, but for communication between applications. 
 - SQS (simple queue service) = the message broker, scales automatically, used then the message goes to one machine only.
 - SNS (simple notification service) = publisher/subscriber model, used when the message is broadcasted = sent to multiple machines
 
 
-Here applications or services communicate to each other like in every process. The original way is tightly coupled architecture, where communications happen directly. If one application fails, the requests would be lost. Tightly coupled architectures are also called monolithic.
+**Loosely coupled architecture**
+Here applications or services communicate to each other like in every process. The original way is tightly coupled architecture, where communications happen directly. If one application fails, the requests would be lost. Tightly coupled architectures are also called monolithic.  
 
 
 In a loosely coupled architecture, there is a message broker in between that buffers requests, so it tolerates failures better. Loosely coupled architectures are the preferred choice for microservices. If one component fails, it doesn’t impact other components. The additional component of microservices is that each step is independent from the others and is normally triggered by an event; so when one microservice, i.e. ingestion from some data source, fails, the others will wait.
