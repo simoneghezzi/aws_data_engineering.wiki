@@ -296,15 +296,13 @@ Trusted advisor is only partially available for Basic and Developer support plan
 ***  
   
 ### Other
-
-**Pricing**  
   
+**Pricing**  
 Many AWS services offer a free tier, which can be permanent (up to a number of calls), 12 months. An organization can receive a single bill that has detail of each account.  
 AWS Budgets allows you to set custom budgets and receive a notification when you reach i.e. 80% of limits.  
 AWS Cost Explorer allows to analyze how you spend money on AWS, with 12 months of history. You can tag your resources and do analysis by tag.  
   
 **Support**  
-
 - Every customer gets free Basic support. 24/7 CS, documentation, limited Trusted Advisor.
 - Developer support: basic support + email access to CS with response within 24 hours, 12 if system is impaired.
 - Business support: Dev support + phone access to CS, 4 hours is system impaired, one hour is system is down + full Trusted Advisor
@@ -314,7 +312,6 @@ AWS Cost Explorer allows to analyze how you spend money on AWS, with 12 months o
 TAMs provide troubleshooting plus i.e. provide well architected review, using the well architected framework, or operations review, etc.  
   
 **AWS Marketplace**  
-  
 Curated digital catalogue to find, deploy and manage third party software running in your AWS architecture.  
 One key feature is one-click deployment, that allows you to use the software without the need to install and manage the environment for the software to run.  
 Almost all vendors in the marketplace allow you to use your existing yearly on-premises licenses also in the cloud.  
@@ -322,7 +319,6 @@ Some vendors also offer on-demand pay-as-you-go options.
 Apart from the standard prices, you have additional custom features such as the ability to negotiate contract terms with the vendor, or you can create a private marketplace with software pre-approved by your company, integration in your procurement systems, cost management tools.  
   
 **Migration to AWS**  
-   
 AWS Cloud Adoption Framework (CAF) is a playbook to help you involve the right people and key focus for each. It is organized in 6 areas, 3 business and 3 technical:  
   
 Business:  
@@ -358,7 +354,6 @@ Amazon Augmented AI (A2I), Amazon Lex (Alexa) to build chatbots, Amazon Textract
 
 
 **Architecture**    
-   
 How do you know if your architecture is good?  
 AWS Well Architected Framework allows you to evaluate your architecture on a few dimensions:  
 - Operational excellence, deliver value and optimize processes.
