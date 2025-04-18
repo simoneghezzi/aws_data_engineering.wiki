@@ -1,9 +1,9 @@
 Cloud is the on-demand delivery of IT services with a pay-as-you-go pricing.
-- The on-demand part means you can scale up or down as you please, so convenience when you cannot predict IT needs. Gives flexibility to scale. 
+- The on-demand part means you can **scale up or down** as you please, so convenience when you cannot predict IT needs. Gives flexibility to scale. 
 Obviously, the stable, boring part is cheaper on premises, especially heavy workload (on data and/or compute) and stable.
-- The IT services part, focus is on time-consuming tasks, low added value.
-- In AWS, everything is an API call. So you interact with AWS always via API.
-
+- The IT services part, focus is on **time-consuming, low added value tasks**.  
+  
+**In AWS, everything is an API call**. So you interact with AWS always via API.  
 The cloud gives you automation, of processes, of hardware and software maintenance; it saves human effort, reduces complexity for people; especially useful for high maintenance/low value-added processes. If not too complex to manage and a lot of powerful hardware (CPU/storage) needed, then on-prem is probably better.
 
 Cloud services basics cover:
@@ -11,31 +11,24 @@ Cloud services basics cover:
 - Storage
 - Network security
 
-This later evolved into more complex services such as:
-- Serverless
-- Blockchain
-- AI
-- Robot development platforms
-- Video production
-- Orbital satellites to rent per minute.
-- Etc.
+This later evolved into more complex services such as serverless, blockchain, AI, robot development platforms, video production, all the way to orbital satellites to rent per minute.
   
 ### Amazon EC2
   
-
 Benefits:
 - Ready to use
-- Scale up or down within minutes, i.e. add/remove VMs (horizontal scaling = scale out) or make them smaller or larger i.e. RAM, CPU, HDD, network bandwidth (vertical scaling = scale up).
+- Scale up or down within minutes, i.e.
+    - add/remove VMs (**horizontal scaling** = scale out)
+    - make them smaller or larger i.e. RAM, CPU, HDD, network bandwidth (**vertical scaling** = scale up).
 - This scaling can also be set to be automatic (Amazon auto-scaling).
 
-EC2 runs on a virtualization technology called multitenancy: you share a server with other users, your provisioned **instance = virtual machine** shares the server with other virtual machines.
+EC2 runs on a virtualization technology called multitenancy: **you share a server with other users**, your provisioned **instance = virtual machine** shares the server with other virtual machines.
 
 The **hypervisor** coordinates resources among virtual machines and isolates them from each other.
 
 - OS: Windows or Linux
 - Networking: public/private, which type of requests are accepted, etc.
 - Type of instances: 
-    - 
     - General purpose
         - Balanced machine
         - Web servers, code repositories
@@ -118,7 +111,26 @@ Interfaces can be:
 
             - JSON / YAML to ask what you want, and AWS deals with the details.
 
+### Networking  
+  
+All EC2 instances, ELB, Aurora, Redshift must be inside a Virtual Private Cloud (VPC).
+This is not the case for S3, DynamoDB, Lambda and SNS that are outside.
+Each resource in the VPC is contained into a Subnet with its own IP address; you can put more resources in the same subnet; each subnet can be open to the Internet or private.  
+   
+In your business, you might have a front-end interacting with customers, and a back end that manages i.e. data or other processes that you might not want users to access.
+In AWS, you have virtual private clouds (VPC) that are essentially a private network inside of AWS. Think of it like a fortress inside a bigger territory, with subnets that can be public (i.e. your website) or private (i.e. your database with customers data). Each subnet can contain one or more EC2 instances and can have one (or more) IP address.  
+  
+You probably want customers to access the website, but i.e. only the website can query the database with data.
 
+A VPC can also either be open to the internet, with an **Internet Gateway** to interact with the outside world, or it can only approve traffic from a pre-approved network, not the internet; in this case the gateway is called _Virtual Private Gateway_ and it refuses all Internet traffic and only allows connections from an approved network; it is in fact an encrypted VPN connection to your company internal Network or data center.
+If you have special regulatory or performance requirements, you can even rent a dedicated fiber line through _AWS Direct Connect_, that connects your data center with the VPC within AWS. 
+  
+In terms of security checks, there are 3 security checkpoints related to VPC:
+1. VPC Internet Gateway (or Virtual Private Gateway)
+2. Subnet
+    every packet entering or exiting a subnet is checked for its identity in a stateless manner, through a list of admitted sources or a blacklist of prohibited sources (Network access control list or ACL), similar to a simple passport control.
+3. EC2 Instance
+    within the subnet, there’s another security checkpoint when entering the EC2 instance. Multiple instances might have different access rules or ports. Security groups, a stateful check that recognizes the packets that leave the instance and automatically lets the responses to that packet in. By default, it does not allow any incoming traffic, all ports are closed (exit is always open instead). 
 
 
 
