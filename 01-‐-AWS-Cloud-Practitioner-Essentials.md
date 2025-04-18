@@ -97,15 +97,16 @@ These edge locations also provide DNS service (_Amazon Route 53_) and can be ins
 ### Provisioning AWS services  
 As mentioned, in AWS everything is an API call.  
 Interfaces can be:
-- AWS management console  
+- **AWS management console**  
     - Easier, intuitive, for learning
     - Very manual intensive, easy to make mistakes
 
-- AWS CLI (command line interface)
+- **AWS CLI (command line interface)**
     - For repetitive tasks, routine tasks
 
-- AWS SDKs (software development kits)
+- **AWS SDKs (software development kits)**
     - To access AWS directly from programming languages, i.e. Python in VS code.
+    - i.e. boto3 for Python
 
 - Other tools:
     - Amazon Elastic Beanstalk
