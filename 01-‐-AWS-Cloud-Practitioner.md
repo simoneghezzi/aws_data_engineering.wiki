@@ -110,7 +110,9 @@ Interfaces can be:
             - Infrastructure as a service, you can set up the full cloud in one command, i.e. not only for EC2 but also storage, databases, analytics, ML, etc.
 
             - JSON / YAML to ask what you want, and AWS deals with the details.
-
+  
+***  
+  
 ### Networking  
   
 All EC2 instances, ELB, Aurora, Redshift must be inside a Virtual Private Cloud (VPC).
@@ -137,6 +139,8 @@ In terms of security checks, there are 3 security checkpoints related to VPC:
 
 When a user types your URL in the browser, _Route 53_ (AWS DNS) directs the browser to the right IP address, based on different rules, such as customer location, latency, CDN settings from Amazon _CloudFront_, etc.  
 Route 53 can also be used to register domain names.  
+    
+***  
   
 ### Storage  
   
@@ -223,6 +227,8 @@ Other database types:
 - Amazon Managed Blockchain (same as above but de-centralized)  
   
 Additionally, AWS offers caching services (Elasticache, DynamoDB accelerator) to make databases faster if needed.  
+    
+***  
   
 ### Security  
   
@@ -261,7 +267,9 @@ In transit means when it leaves the AWS cloud, i.e. when a SQL client on a lapto
 Amazon Inspector analyzes your cloud for security issues and proposes solutions.  
 Amazon GuardDuty analyzes traffic to monitor for any anomaly.  
   
-
+  
+***  
+  
 ### Monitoring  
   
 AWS has tools for monitoring operations: Cloud Watch monitors in real time things like CPU utilization in the EC2 instances, you can create thresholds for metrics that trigger alarms, it has a dashboard feature that allows to group metrics together.
@@ -283,6 +291,12 @@ Trusted advisor is only partially available for Basic and Developer support plan
   
 ![image](https://github.com/user-attachments/assets/83161f30-cbbd-41b6-bf3c-1ebd154d693b)  
   
+
+  
+***  
+  
+### Other
+
 **Pricing**  
   
 Many AWS services offer a free tier, which can be permanent (up to a number of calls), 12 months. An organization can receive a single bill that has detail of each account.  
