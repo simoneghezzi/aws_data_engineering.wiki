@@ -365,17 +365,23 @@ How do you know if your architecture is good?
   
 It’s a self-service tool that allows you to improve your architecture even without an architect, which is still recommended but not 100% necessary.   
   
-6 benefits of AWS cloud:  
+
+***
   
-Before we start, this is my key take of this course: **the main benefit of the cloud is that you save human effort**. All the rest is the usual dilemma of rent vs buy.  
+### Conclusion  
   
+Key take of this course: **the main benefit of the cloud is that you save human effort**.  
+All the rest is the usual dilemma of rent vs buy.   
+  
+Main benefits of the cloud:  
 1. Trade fixed cost with variable cost.
 2. Economies of scale (AWS buys a lot of hardware)
 3. Constantly and immediately adjust hardware capacity to your needs.
-4. Easy to experiment: you can try things at very low cost and delete them if they don’t work. Would be much more difficult on prem, i.e. buying hardware and software.
+4. **Easy to experiment**: you can try things at very low cost and delete them if they don’t work. Would be much more difficult on prem, i.e. buying hardware and software.
 5. Save from Data centers overhead.
 6. Go global in minutes (i.e. a US company to open a data center in DE).  
   
+
 
 
 
