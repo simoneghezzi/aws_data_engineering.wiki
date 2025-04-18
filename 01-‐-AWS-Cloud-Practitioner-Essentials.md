@@ -112,9 +112,12 @@ Interfaces can be:
     - Amazon Elastic Beanstalk
         - Allows to configure a full EC2 package in the same command, i.e. EC2 instances, scaling, load balancer etc.
         - Like a grouper of several commands to create an EC2 instance in one command.
-        - AWS Cloud Formation
+    - AWS Cloud Formation
         - Infrastructure as a service, you can set up the full cloud in one command, i.e. not only for EC2 but also storage, databases, analytics, ML, etc.
         - JSON / YAML to ask what you want, and AWS deals with the details.
+    - AWS Cloud Development Kit (CDK): 
+        - allows you to define infrastructure using familiar programming languages like TypeScript, Python, Java, C#, or Go.
+        - With just **20 lines of code**, it generates CloudFormation templates that would otherwise require thousands of lines of JSON
   
 ***  
   
