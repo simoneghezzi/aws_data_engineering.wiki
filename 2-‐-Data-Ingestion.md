@@ -52,11 +52,12 @@ There are 2 types of streaming systems:
 ### Connecting to source systems
   
 One of the main issues here is establishing the connection itself.  
-Before starting, small recommendation: **connection to systems is usually done not via the Console (repetitive and error prone), but with CLI, SDK (i.e. boto3 for Python), or Terraform.** --> ([refresh provisioning](https://github.com/simoneghezzi/aws_data_engineering/wiki/01-%E2%80%90-AWS-Cloud-Practitioner-Essentials#provisioning-aws-services))
+Before starting, small recommendation: **connection to systems is usually done not via the Console (repetitive and error prone), but with CLI, SDK (i.e. boto3 for Python), or Terraform.** --> ([refresh provisioning](https://github.com/simoneghezzi/aws_data_engineering/wiki/01-%E2%80%90-AWS-Cloud-Practitioner-Essentials#provisioning-aws-services))  
+  
 Here we go through the main reasons why there might be connection issues: IAM and network.
 - With IAM, make sure you check that, for each step of the process, the resource has access to the other resource it might need to interact with.
-- With network, remember there are multiple network layers, i.e. VPC, subnet, EC2 --> ([refresh networking](https://github.com/simoneghezzi/aws_data_engineering/wiki/01-%E2%80%90-AWS-Cloud-Practitioner-Essentials#networking))
-
+- With network, remember there are multiple network layers, i.e. VPC, subnet, EC2 --> ([refresh networking](https://github.com/simoneghezzi/aws_data_engineering/wiki/01-%E2%80%90-AWS-Cloud-Practitioner-Essentials#networking))  
+  
 
 
 
