@@ -131,6 +131,53 @@ In terms of security checks, there are 3 security checkpoints related to VPC:
     every packet entering or exiting a subnet is checked for its identity in a stateless manner, through a list of admitted sources or a blacklist of prohibited sources (Network access control list or ACL), similar to a simple passport control.
 3. EC2 Instance  
     within the subnet, there’s another security checkpoint when entering the EC2 instance. Multiple instances might have different access rules or ports. Security groups, a stateful check that recognizes the packets that leave the instance and automatically lets the responses to that packet in. By default, it does not allow any incoming traffic, all ports are closed (exit is always open instead). 
+  
+![image](https://github.com/user-attachments/assets/5ab6bfd3-8287-4c4d-ae9e-6c0e7ec3210d)  
+  
+
+When a user types your URL in the browser, _Route 53_ (AWS DNS) directs the browser to the right IP address, based on different rules, such as customer location, latency, CDN settings from Amazon _CloudFront_, etc.  
+Route 53 can also be used to register domain names.  
+  
+### Storage  
+  
+EC2 instances are virtual machines, they do have a hard disk, but since instances come and go, data gets deleted every time an instance is closed, it is not persistent.  
+Storage instead usually wants to persist. Amazon de-couples storage from EC2 instances, so that you can attach a storage volume to an EC2 instance but data does not get lost if you terminate that instance.  
+  
+**There are 3 main storage services:**   
+  
+**EBS = Elastic block store**, Fast write. data is treated as blocks, pieces of files. Better for editing files because i.e. only the part of file that is edited gets re-uploaded to EBS. This is the typical hard drive of a laptop.   
+Limitations: if you want to attach it to an EC2 instance, EBS must be in the same availability zone.  
+Doesn’t scale up when full.  
+So while it persists when you close an instance, it is still designed to be the hdd of one instance, one user at a time.  
+  
+**S3 Simple storage service**  
+First AWS service, together with EC2  
+Fast read, slow write.  
+This is more for websites: web enabled, each file has a URL, serverless (no EC2 needed).  
+Data is treated as objects (=files) in buckets (=folders) with versioning and permissions configuration.  
+Data is usually stored in 3 facilities to reduce probability of data loss.
+You can select hot or cold storage, depending how often you edit and access the data (cold is cheaper):
+- S3 Standard: frequently accessed, millisecond resp. i.e. static web sites
+- S3 Standard-IA: infrequently accessed but milliseconds resp.
+- S3 Intelligent-Tiering: data with unpredictable access frequency.
+    - Moves files between S3 Standard (when file is used) and S3 Standard-IA (after file 30 days not used)
+- Amazon S3 Glacier (few times a year):
+    - Instant retrieval: milliseconds
+    - Flexible Retrieval: few minutes to a few hours.
+    - Archive: hours  
+  
+Typical for audit data, where you can also set vaults that do not allow editing or deletion for a certain number of years.  
+  
+In S3, you can set lifecycle policies i.e. so that i.e. data stays hot for 90 days, then cold for 5 years, then glacier for 10 years.  
+  
+**EFS elastic file system**  
+EFS is a managed file system, typically the shared drives in a company.  
+EFS ensures you always have enough space (automatically scales up and down), back-ups are taken, redundancy in case one drive fails, etc.  
+Multiple EC2 instances can connect to it simultaneously (unlike EBS).  
+It’s a Linux file system.  
+Also, unlike EBS, it must not be in the same availability zone as the EC2 instances; however, it must be in the same region as the EC2 instances accessing it.  
+  
+
 
 
 
