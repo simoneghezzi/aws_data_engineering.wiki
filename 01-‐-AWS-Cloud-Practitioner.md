@@ -1,3 +1,7 @@
+Below are my notes taken from the course "AWS Cloud Practitioner" on the AWS website.  
+  
+***
+  
 Cloud is the on-demand delivery of IT services with a pay-as-you-go pricing.
 - The on-demand part means you can **scale up or down** as you please, so convenience when you cannot predict IT needs. Gives flexibility to scale. 
 Obviously, the stable, boring part is cheaper on premises, especially heavy workload (on data and/or compute) and stable.
@@ -381,18 +385,3 @@ Main benefits of the cloud:
 5. Save from Data centers overhead.
 6. Go global in minutes (i.e. a US company to open a data center in DE).  
   
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
