@@ -58,7 +58,7 @@ Pricing models play between variable and fixed costs:
 - Dedicated hosts: the machine is only for you.
 
 
-Amazon offers a **load balancer** called ELB (Elastic Load Balancer) that essentially acts as a front-end URL and manages the workload across the backend instances automatically.
+Amazon offers a **load balancer** called ELB (Elastic Load Balancer) that essentially acts as a front-end URL and manages the workload across the backend instances automatically.  
 Does not create and delete instances based on the workload, but it slows down requests so that each machine only receives as many requests as it can handle.
 
 Another service is AWS SQS (Simple Queue Service): **messaging/queuing**, like Kafka, but for communication between applications. 
@@ -66,17 +66,21 @@ Another service is AWS SQS (Simple Queue Service): **messaging/queuing**, like K
 - SNS (simple notification service) = publisher/subscriber model, used when the message is broadcasted = sent to multiple machines
 
 
-**Loosely coupled architecture**
+**Loosely coupled architecture**  
 Here applications or services communicate to each other like in every process. The original way is tightly coupled architecture, where communications happen directly. If one application fails, the requests would be lost. Tightly coupled architectures are also called monolithic.  
 
+![image](https://github.com/user-attachments/assets/6c8984d5-e33f-4cf8-9727-ad6425f39697)
 
-In a loosely coupled architecture, there is a message broker in between that buffers requests, so it tolerates failures better. Loosely coupled architectures are the preferred choice for microservices. If one component fails, it doesn’t impact other components. The additional component of microservices is that each step is independent from the others and is normally triggered by an event; so when one microservice, i.e. ingestion from some data source, fails, the others will wait.
-
+  
+In a loosely coupled architecture, there is a message broker in between that buffers requests, so it tolerates failures better. Loosely coupled architectures are the preferred choice for microservices. If one component fails, it doesn’t impact other components. The additional component of microservices is that each step is independent from the others and is normally triggered by an event; so when one microservice, i.e. ingestion from some data source, fails, the others will wait.  
+  
 Until now, you still must set up and manage your instances, update them when new os updates come out, set up scaling rules, etc.
-One step forward in automation is serverless, where you cannot even see or access the underlying instances that manage your application. You focus on your applications and all the rest is taken care of. On AWS, this is AWS Lambda.
-With Lambda, you put your code into a so-called lambda function (the serverless box); then you configure a trigger for your code to run, and then lambda does everything else, until the code can run for less than 15 minutes, so i.e. no long batch processes like ETL or deep learning training, but smaller requests.
+One step forward in automation is **serverless**, where you cannot even see or access the underlying instances that manage your application. You focus on your applications and all the rest is taken care of. On AWS, this is **AWS Lambda**.  
+With Lambda, you put your code into a so-called lambda function (the serverless box); then you configure a trigger for your code to run, and then lambda does everything else, until the code can run for less than 15 minutes, so i.e. no long batch processes like ETL or deep learning training, but smaller requests.  
+  
+Instead, if you use **containers**, Amazon offers 2 (Docker) container orchestration tools, one based on Amazon orchestration, ECS (Elastic container service), one based on Kubernetes (EKS). For both options you can choose to run them on EC2 or on serverless. In this case, the serverless is not called AWS Lambda, but AWS Fargate, which does the same, serverless.  
+  
 
-Instead, if you use containers, Amazon offers 2 (Docker) container orchestration tools, one based on Amazon orchestration, ECS (Elastic container service), one based on Kubernetes (EKS). For both options you can choose to run them on EC2 or on serverless. In this case, the serverless is not called AWS Lambda, but AWS Fargate, which does the same, serverless.
 
 
 
