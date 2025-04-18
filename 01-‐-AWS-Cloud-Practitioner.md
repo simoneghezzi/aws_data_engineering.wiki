@@ -358,7 +358,7 @@ It’s a self-service tool that allows you to improve your architecture even wit
   
 6 benefits of AWS cloud:  
   
-Before we start, this is my key take of this course: the main benefit of the cloud is that you save human effort. All the rest is the usual dilemma of rent vs buy.  
+Before we start, this is my key take of this course: **the main benefit of the cloud is that you save human effort**. All the rest is the usual dilemma of rent vs buy.  
   
 1. Trade fixed cost with variable cost.
 2. Economies of scale (AWS buys a lot of hardware)
