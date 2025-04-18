@@ -224,8 +224,155 @@ Other database types:
   
 Additionally, AWS offers caching services (Elasticache, DynamoDB accelerator) to make databases faster if needed.  
   
-
+### Security  
   
+AWS has a shared responsibility model, which means that AWS manages security of the cloud, while the customer managed responsibility in the cloud.  
+  
+![image](https://github.com/user-attachments/assets/894b7f55-d077-4fb1-a2ef-e209d96cd3fe)  
+  
+![image](https://github.com/user-attachments/assets/70a5cc60-c8a7-45fa-a8e3-1ae05e88249e)  
+  
+An AWS account has a root user who owns the account and has unlimited access.
+The root user can configure access for other users through the AWS IAM (Identity and Access Management).  
+By default, a new user has zero permissions.   
+You can grant access to what a user needs, using a principle called the principle of least privilege.  
+A privilege is also called an IAM policy, which consists of:  
+- Effect (allow or deny)
+- Action: the API call, or what it does
+- Resource: the object of the API call.  
+  
+For simplicity, you can attach a policy to a group of users (IAM groups).
+The last concept is role (IAM role): a bunch of temporary permissions associated with it.  
+  
+AWS provides SSO, i.e. uses your company login for AWS as well. It calls it identity federation.  
+  
+When the use of AWS grows in a company, multiple clouds can be generated, it can become chaotic very quickly.  
+AWS organizations helps you manage this complexity of multiple AWS accounts.  
+One feature is Service Control Policy (SCP), where you can manage each and every single AWS API that a user or an organization unit has access to.  
+  
+In terms of compliance, AWS offers several pre-built reports and guidelines to help you be compliant with several authorities. AWF Artifact collects knowledge and reports on compliance.   
+  
+**DDoS – Distributed denial of service**  
+These attacks try to overwhelm your system to the point that it cannot provide service to your customers. It’s distributed because only multiple machines working together can cause it. AWS is well protected against those.  
+  
+AWS encrypts data both at rest and in transit. At rest means on S3, or database, etc.  
+In transit means when it leaves the AWS cloud, i.e. when a SQL client on a laptop queries a database on AWS, Amazon uses SSL (secure socket layer) which encrypts data.  
+   
+Amazon Inspector analyzes your cloud for security issues and proposes solutions.  
+Amazon GuardDuty analyzes traffic to monitor for any anomaly.  
+  
+
+### Monitoring  
+  
+AWS has tools for monitoring operations: Cloud Watch monitors in real time things like CPU utilization in the EC2 instances, you can create thresholds for metrics that trigger alarms, it has a dashboard feature that allows to group metrics together.
+This can reduce MTTR (mean time to resolution of cloud issues) and TCO (total cost of ownership).  
+  
+CloudTrail is an auditing tool. Since AWS is all APIs, everything is an API request. Every request made to AWS gets logged into the CloudTrail engine, who, when, ip address, tool used and request result.  
+  
+AWS Trusted Advisor is an automated advisor that advises on how to be more efficient, more secure, or to save money, based on industry best practices.   
+It checks your account based on 5 pillars:  
+- Cost optimization
+- Performance
+- Security
+- Fault tolerance (backups, using multiple zones, etc.)
+- Service limits (when you go near the limit of space, CPU, etc.)  
+  
+For example, if your root user is not protected through MFA (multi factor authentication), if you haven’t backed up some data for a long time, or if an EC2 instance is under-utilized, it will let you know.  
+  
+Trusted advisor is only partially available for Basic and Developer support plans, fully available for Business and Enterprise.  
+  
+![image](https://github.com/user-attachments/assets/83161f30-cbbd-41b6-bf3c-1ebd154d693b)  
+  
+**Pricing**  
+  
+Many AWS services offer a free tier, which can be permanent (up to a number of calls), 12 months. An organization can receive a single bill that has detail of each account.  
+AWS Budgets allows you to set custom budgets and receive a notification when you reach i.e. 80% of limits.  
+AWS Cost Explorer allows to analyze how you spend money on AWS, with 12 months of history. You can tag your resources and do analysis by tag.  
+  
+**Support**  
+
+- Every customer gets free Basic support. 24/7 CS, documentation, limited Trusted Advisor.
+- Developer support: basic support + email access to CS with response within 24 hours, 12 if system is impaired.
+- Business support: Dev support + phone access to CS, 4 hours is system impaired, one hour is system is down + full Trusted Advisor
+- Enterprise support on ramp: Business support + 30 minutes response time for business critical workloads + pool of Technical Account Managers (TAM)
+- Enterprise support: Business support + 15 minutes response time for business critical workloads + designated (but not dedicated) Technical Account Managers (TAM).
+  
+TAMs provide troubleshooting plus i.e. provide well architected review, using the well architected framework, or operations review, etc.  
+  
+**AWS Marketplace**  
+  
+Curated digital catalogue to find, deploy and manage third party software running in your AWS architecture.  
+One key feature is one-click deployment, that allows you to use the software without the need to install and manage the environment for the software to run.  
+Almost all vendors in the marketplace allow you to use your existing yearly on-premises licenses also in the cloud.  
+Some vendors also offer on-demand pay-as-you-go options.  
+Apart from the standard prices, you have additional custom features such as the ability to negotiate contract terms with the vendor, or you can create a private marketplace with software pre-approved by your company, integration in your procurement systems, cost management tools.  
+  
+**Migration to AWS**  
+   
+AWS Cloud Adoption Framework (CAF) is a playbook to help you involve the right people and key focus for each. It is organized in 6 areas, 3 business and 3 technical:  
+  
+Business:  
+- Business
+- People (i.e. HR)
+- Governance
+Technical:
+- Platform (i.e. software architect)
+- Security (i.e. IAM, who gets access to what)
+- Operations  
+  
+These inputs are used to build the AWS CAF action plan which helps you through the process.  
+  
+When you migrate, for every software that your company runs, you can choose between 6 R’s (6 options):  
+1. Re-hosting = lift and shift: no changes, just mirror them on AWS. This is the easiest and leaves re-engineering for a later stage of never.
+2. Re-platforming: a few cloud optimizations but no code changes.
+3. Retire: retire the applications that are no longer used, usually up to 10-20% of all company apps.
+4. Retain: some apps could be retired in a few months. In this case you keep them on premises until they are retired.
+5. Repurchasing: i.e. moving from a legacy software to new one, i.e. from old CRM to Salesforce or from old database vendor to cloud native database.
+6. Refactoring: you write new code.  
+  
+AWS Snow Family is a family of devices to ease data transfer instead of moving data on the Internet  
+- AWS Snow Cone, 8TB of data and edge computing (EC2). You can order from the management console, gets shipped to you, you copy your data, ship back to Amazon, they copy it on an S3 on your account.
+- AWS Snowball Edge, designed for capturing data streaming and can compress data. Can be storage optimized (80 TB) or compute optimized.
+- AWS Snowmobile is an escorted truck that is driven to you and can attach to your server like a new network server. Can hold up to 100 PB (100.000 TB).
+  
+
+**Machine learning**  
+Amazon SageMaker offers a variety of tools including pre-trained models etc.
+Amazon Augmented AI (A2I), Amazon Lex (Alexa) to build chatbots, Amazon Textracts to extract text from documents, AWS DeepRacer to experiment with reinforcement learning, AWS Ground Station lets you rent a satellite.  
+
+
+
+
+**Architecture**    
+   
+How do you know if your architecture is good?  
+AWS Well Architected Framework allows you to evaluate your architecture on a few dimensions:  
+- Operational excellence, deliver value and optimize processes.
+- Security, data integrity, using encryption.
+- Reliability, recovery from failures
+- Performance efficiency, right EC2 type based on type of work.
+- Cost optimization, check if you have oversized EC2.
+- Sustainability, environmental.  
+  
+It’s a self-service tool that allows you to improve your architecture even without an architect, which is still recommended but not 100% necessary.   
+  
+6 benefits of AWS cloud:  
+  
+Before we start, this is my key take of this course: the main benefit of the cloud is that you save human effort. All the rest is the usual dilemma of rent vs buy.  
+  
+1. Trade fixed cost with variable cost.
+2. Economies of scale (AWS buys a lot of hardware)
+3. Constantly and immediately adjust hardware capacity to your needs.
+4. Easy to experiment: you can try things at very low cost and delete them if they don’t work. Would be much more difficult on prem, i.e. buying hardware and software.
+5. Save from Data centers overhead.
+6. Go global in minutes (i.e. a US company to open a data center in DE).  
+  
+
+
+
+
+
+
 
 
 
