@@ -137,9 +137,9 @@ If you have special regulatory or performance requirements, you can even rent a 
   
 **In terms of security checks, there are 3 security checkpoints related to VPC:**
 1. **VPC Internet Gateway (or Virtual Private Gateway)**
-2. **Subnet**  
+2. **Subnet**  --> Network ACLs
     every packet entering or exiting a subnet is checked for its identity in a stateless manner, through a list of admitted sources or a blacklist of prohibited sources (Network access control list or ACL), similar to a simple passport control.
-3. **EC2 Instance**  
+3. **EC2 Instance**  --> Security groups
     within the subnet, there’s another security checkpoint when entering the EC2 instance. Multiple instances might have different access rules or ports. Security groups, a stateful check that recognizes the packets that leave the instance and automatically lets the responses to that packet in. By default, it does not allow any incoming traffic, all ports are closed (exit is always open instead). 
   
 ![image](https://github.com/user-attachments/assets/5ab6bfd3-8287-4c4d-ae9e-6c0e7ec3210d)  
