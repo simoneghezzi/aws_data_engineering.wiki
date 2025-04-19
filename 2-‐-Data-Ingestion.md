@@ -65,12 +65,19 @@ Here we go through the main reasons why there might be connection issues: IAM an
 Note how **IAM roles are temporary, so remember to check that permission has not expired**.  
 Also, make sure that, for each step of the process, the resource has access to the other resource it might need to interact with.  
   
-**Networking**
+**Networking**  
+There are multiple network layers: VPC, subnet, EC2 --> ([refresh networking](https://github.com/simoneghezzi/aws_data_engineering/wiki/01-%E2%80%90-AWS-Cloud-Practitioner-Essentials#networking))    
+EC2 and most databases need to be inside a VPC and a private subnet.  
+To connect them to the outside world, you typically use:
+- An _Internet Gateway_ to connect the VPC to the Internet (1:1 relationship)
+- A **load balancer** in a public subnet to manage requests from the outside world + deliver responses. The load balancer onmly routes request outside-->in and delivers the response
+- A **NAT gateway**, also in a public subnet, that processes requests initiated by the EC2 (i.e. to update the OS or similar), but not from outside.  
+- Route Tables for each Subnet, that explain where messages should go:
+    - i.e. from the private subnet, all outbound traffic must go to the NAT Gateway in the public subnet
+    - from the public subnet, all outbound traffic should go to the Internet Gateway
+![image](https://github.com/user-attachments/assets/0b30d2d9-2309-499c-a6ad-d51056951e52)
 
 
-
-
-- With network, remember there are multiple network layers, i.e. VPC, subnet, EC2 --> ([refresh networking](https://github.com/simoneghezzi/aws_data_engineering/wiki/01-%E2%80%90-AWS-Cloud-Practitioner-Essentials#networking))  
   
 
 
