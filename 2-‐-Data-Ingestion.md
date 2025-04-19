@@ -67,17 +67,39 @@ Also, make sure that, for each step of the process, the resource has access to t
   
 **Networking**  
 There are multiple network layers: VPC, subnet, EC2 --> ([refresh networking](https://github.com/simoneghezzi/aws_data_engineering/wiki/01-%E2%80%90-AWS-Cloud-Practitioner-Essentials#networking))    
-EC2 and most databases need to be inside a VPC and a private subnet.  
+EC2 and most databases need to be inside a VPC and a private subnet. A private subnet is a subnet with no internet gateway attached.  
 To connect them to the outside world, you typically use:
 - An _Internet Gateway_ to connect the VPC to the Internet (1:1 relationship)
 - A **load balancer** in a public subnet to manage requests from the outside world + deliver responses. The load balancer onmly routes request outside-->in and delivers the response
 - A **NAT gateway**, also in a public subnet, that processes requests initiated by the EC2 (i.e. to update the OS or similar), but not from outside.  
 - Route Tables for each Subnet, that explain where messages should go:
     - i.e. from the private subnet, all outbound traffic must go to the NAT Gateway in the public subnet
-    - from the public subnet, all outbound traffic should go to the Internet Gateway
-![image](https://github.com/user-attachments/assets/0b30d2d9-2309-499c-a6ad-d51056951e52)
+    - from the public subnet, all outbound traffic should go to the Internet Gateway  
+  
+![image](https://github.com/user-attachments/assets/0b30d2d9-2309-499c-a6ad-d51056951e52)  
+Note: the load balancer in the picture is outside of subnets, but according to chatgpt it should ne in a public net
+  
+The load balancer only talks to the EC2, not to the database; the EC2 is the only one that can make seruests to the database.  
+To create this, we need to configure security groups and network ACLs:
+- Security groups 
+    - work at component level (i.e. EC2, database, load balancer); by default, they deny all inbound traffic and allow all outbound traffic
+    - they are stateful so if you allow i.e. inbound on port 80, they will also allow outbound on port 80
+For the exercise above, the chaining will look like this:  
+  
+![image](https://github.com/user-attachments/assets/089d59f4-6739-4879-b346-37cbfb5198cf)  
+  
+- Network ACLs:
+    - work at subnet level
+    - they are stateless: you need to explicitly define inbound and outbound rules
+    - by default, allow all in- and outbound traffic
 
-
+**If you encounter connectivity issues:**
+1. Verify that your VPC has an internet gateway properly attached.
+2. Verify that the route tables have appropriate rules to direct traffic correctly.
+3. Verify that the route table associations with the subnets are configured correctly.
+4. Check security groups to make sure they have the needed rules in place.
+5. Review network ACLs to confirm they allow the necessary traffic.
+6. Double-check instance configurations to ensure they are associated with the correct security groups and subnets.
   
 
 
