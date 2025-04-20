@@ -1,11 +1,11 @@
-### Week 1
+### Week 1: connecting to source systems
 
 Data sources can be of 3 types:
   
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/6e9a3ced-9d58-484f-b6ad-909004e82f62" />
   
   
-### Databases
+**Databases**
   
 - **Relational databases** are the most common source system; the key concept here is that, while normalized databases are still the best way to provide data integrity at the level of the data source, as a data engineer receiving these data, **you can de-normalize as much as you want, to optimize for speed**.
 
@@ -20,14 +20,14 @@ Data sources can be of 3 types:
   > - Durability: once the transaction is complete, it will stay, even if the database crashes or loses power. this means that the transaction is written to disk and then you receive the message that it is "done".   
     
   
-### Files: Object storage
+**Files: Object storage**
 
 S3 is the most typical, it is very flexible and receives all kind of files, csv, json, text, audio, video, binary.
 Each object has a unique identifier (UUID); objects are immutable, but can be versioned, so that the same UUID can point to a newer version.
 It is a cheap storage, scales infinitely, is redundant, and is typically used in data lakes and lakehouses. 
   
   
-### Streaming
+**Streaming**
 
 The easiest form of streaming is a log, initially a byproduct of systems and application functioning, used for debugging, today a source of insights about health of a system, cybersecurity, user behavior patterns, or other insights.
   
