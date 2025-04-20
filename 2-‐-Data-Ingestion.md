@@ -49,7 +49,7 @@ There are 2 types of streaming systems:
 - message queue (AWS SQS): simpler, delivers messages FIFO and then deletes them.
 - Streaming platform (Kafka, Kinesis): more advanced, delivers messages to the right consumer and keeps track in case re-run is needed. it In other words, it's an append-only log with persistent data.
   
-### Connecting to source systems
+**Connecting to source systems**
   
 One of the main issues here is establishing the connection itself.  
 Before starting, small recommendation: **connection to systems is usually done not via the Console (repetitive and error prone), but with CLI, SDK (i.e. boto3 for Python), or Terraform.** --> ([refresh provisioning](https://github.com/simoneghezzi/aws_data_engineering/wiki/01-%E2%80%90-AWS-Cloud-Practitioner-Essentials#provisioning-aws-services))  
