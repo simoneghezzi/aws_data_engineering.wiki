@@ -99,8 +99,41 @@ For the exercise above, the chaining will look like this:
 3. Verify that the route table associations with the subnets are configured correctly.
 4. Check security groups to make sure they have the needed rules in place.
 5. Review network ACLs to confirm they allow the necessary traffic.
-6. Double-check instance configurations to ensure they are associated with the correct security groups and subnets.
+6. Double-check instance configurations to ensure they are associated with the correct security groups and subnets.  
+   
+
+***
   
+### Week 2: data ingestion  
+  
+If the data engineering work is composed of 3 high-level stages:
+- get raw data
+- turn it into something useful
+- make it available to end users  
+  
+then this week is about the first of these steps: data ingestion.  
+The world you observe is composed by events that happen continuously; you can capture them as they come, or in batches defined by time, size or number of records. The more granular you go, the closer to streaming you get, until eventually you do streaming, i.e. every one record, every one second, every 10KB. There is no standard defining the boundaries between batch and streaming, and technology has made it possible to process smaller and smaller batches, until the line with streaming is blurring.  
+  
+![image](https://github.com/user-attachments/assets/912247d9-0ac7-4079-9632-146320c87fbd) 
+  
+Databases:
+- JDBC/ODBC API connectors can be configured to ingest at time intervals, or when the batch reaches a certain size
+or you can use:
+- ingestion tools (AWS Glue ETL, Informatica)
+
+APIs:
+- they have several limitations, i.e. how much data per batch or how frequently
+- documentation is not always straightforward
+- more modern tools offer better API experience, providing user libraries that simplify the connection.
+- there are tools that can help, too.
+- recommendation is to **use the standard way** and not invest time to dive into the weeds of a custom solution unless there's npo other option
+
+Files:
+- sometimes ingestion cannot be totally automated, i..e when you receive it via email or similar
+
+IoT:
+- 
+
 
 
 
