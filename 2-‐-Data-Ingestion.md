@@ -129,11 +129,19 @@ APIs:
 - recommendation is to **use the standard way** and not invest time to dive into the weeds of a custom solution unless there's npo other option
 
 Files:
-- sometimes ingestion cannot be totally automated, i..e when you receive it via email or similar
+- sometimes ingestion cannot be totally automated, i.e. when you receive it via email or similar
+- use SFTP or SCP to ingest files
 
 IoT:
-- 
+- Sometimes you need to set up a streaming platform to ingest such data, regardless if you do stream or batch
 
+Popular ingestion tools:
+- AWS Glue ETL: serverless batch ETL, ingests from most AWS databases, transforms, uses Spark to parallelize ETL.
+    - EMR (the old version, offers more control, requires more configuration)
+- AWS DMS (Data Migration Service): if you don't need transformation, DMS offers low latency, i.e. for CDC.
+- Multi-cloud connectors: Airbyte, Matillion, Fivetran
+- For streaming, Amazon Kinesis Data Streams and Amazon Managed Streaming for Apache Kafka (MSK)
 
-
+Go batch first, unless there is a clear benefit for streaming.
+Streaming is more costly in terms of time and system availability than batch. Most cases can be covered by batch or micro batch, i.e. every minute. 
 
