@@ -1,11 +1,11 @@
-### Week 1: connecting to source systems
+## Week 1: connecting to source systems
 
 Data sources can be of 3 types:
   
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/6e9a3ced-9d58-484f-b6ad-909004e82f62" />
   
   
-**Databases**
+### Databases
   
 - **Relational databases** are the most common source system; the key concept here is that, while normalized databases are still the best way to provide data integrity at the level of the data source, as a data engineer receiving these data, **you can de-normalize as much as you want, to optimize for speed**.
 
