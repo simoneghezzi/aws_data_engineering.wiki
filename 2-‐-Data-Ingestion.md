@@ -144,5 +144,25 @@ Popular ingestion tools:
 
 **Recommendation:**
 **Go batch first**, unless there is a clear benefit for streaming.
-Streaming is more costly in terms of time and system availability than batch. Most cases can be covered by batch or micro batch, i.e. every minute. 
+Streaming is more costly in terms of time and system availability than batch. Most cases can be covered by batch or micro batch, i.e. every minute.  
+  
+
+**ETL vs ELT**  
+  
+Traditionally, data would be extracted from the source system, written and transformed into a temporary staging area, loaded into the DWH, and finally the data would be deleted from the staging area. This was due to the high cost of storing and processing data into the DWH.  
+More recently, the cloud and new database technologies, such as parallel processing and data lake, **removed this constraint**.  
+With ELT, you load data directly, either in the DWH directly, or in a data lake.
+
+**ELT advantages:**
+1. Faster: you don't need to plan how you are going to use your data
+2. Data faster to end users: you give them the file, they decide what to do
+3. Agile: you can iterate with the end users and define the transformation step-by-step
+
+**ELT disadvantages:**
+The previous constraint had some benefits, as it forced some data discipline, without which, ELT can easily become EL.  
+The T step can be posponed or not done at all, and this can lead to **data swamp**, where you cannot find your way among excessive data that was kept "just in case".  
+
+
+This just in case is also against the principles of all modern production systems, to keep things as light as possible. So the key is that you must be **very disciplined with transformation**, or at least with **cataloguing** all the data that comes in, before risking to be overwhelmed.
+
 
