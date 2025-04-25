@@ -5,7 +5,7 @@ Data sources can be of 3 types:
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/6e9a3ced-9d58-484f-b6ad-909004e82f62" />
   
   
-### Databases
+**Databases**
   
 - **Relational databases** are the most common source system; the key concept here is that, while normalized databases are still the best way to provide data integrity at the level of the data source, as a data engineer receiving these data, **you can de-normalize as much as you want, to optimize for speed**.
 
@@ -104,7 +104,7 @@ For the exercise above, the chaining will look like this:
 
 ***
   
-### Week 2: data ingestion  
+## Week 2: data ingestion  
   
 If the data engineering work is composed of 3 high-level stages:
 - get raw data
@@ -147,7 +147,7 @@ Popular ingestion tools:
 Streaming is more costly in terms of time and system availability than batch. Most cases can be covered by batch or micro batch, i.e. every minute.  
   
 
-**ETL vs ELT**  
+### ETL vs ELT
   
 Traditionally, data would be extracted from the source system, written and transformed into a temporary staging area, loaded into the DWH, and finally the data would be deleted from the staging area. This was due to the high cost of storing and processing data into the DWH.  
 More recently, the cloud and new database technologies, such as parallel processing and data lake, **removed this constraint**.  
