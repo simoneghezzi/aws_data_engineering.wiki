@@ -122,7 +122,7 @@ or you can use:
 - ingestion tools (AWS Glue ETL, Informatica)
 
 APIs:
-- they have several limitations, i.e. how much data per batch or how frequently
+- they have several limitations, i.e. how much data per batch or how frequently --> **no streaming**
 - documentation is not always straightforward
 - more modern tools offer better API experience, providing user libraries that simplify the connection.
 - there are tools that can help, too.
@@ -142,6 +142,7 @@ Popular ingestion tools:
 - Multi-cloud connectors: Airbyte, Matillion, Fivetran
 - For streaming, Amazon Kinesis Data Streams and Amazon Managed Streaming for Apache Kafka (MSK)
 
-Go batch first, unless there is a clear benefit for streaming.
+**Recommendation:**
+**Go batch first**, unless there is a clear benefit for streaming.
 Streaming is more costly in terms of time and system availability than batch. Most cases can be covered by batch or micro batch, i.e. every minute. 
 
