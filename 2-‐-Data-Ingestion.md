@@ -4,6 +4,8 @@ Data sources can be of 3 types:
   
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/6e9a3ced-9d58-484f-b6ad-909004e82f62" />
   
+
+### Main source systems:
   
 **Databases**
   
@@ -47,16 +49,16 @@ It de-couples communication between consumers and producers.
 Note that you can have one or more event produces and consumers.  
 There are 2 types of streaming systems:
 - message queue (AWS SQS): simpler, delivers messages FIFO and then deletes them.
-- Streaming platform (Kafka, Kinesis): more advanced, delivers messages to the right consumer and keeps track in case re-run is needed. it In other words, it's an append-only log with persistent data.
+- Streaming platform (Kafka, Kinesis): more advanced, delivers messages to the right consumer and keeps track in case re-run is needed. it In other words, it's an append-only log with persistent data.  
   
-**Connecting to source systems**
+### Connecting to source systems
   
 One of the main issues here is establishing the connection itself.  
 Before starting, small recommendation: **connection to systems is usually done not via the Console (repetitive and error prone), but with CLI, SDK (i.e. boto3 for Python), or Terraform.** --> ([refresh provisioning](https://github.com/simoneghezzi/aws_data_engineering/wiki/01-%E2%80%90-AWS-Cloud-Practitioner-Essentials#provisioning-aws-services))  
   
 Here we go through the main reasons why there might be connection issues: IAM and network.  
   
-**IAM**
+**IAM**  
 **IAM can be seen as **policies giving identities access to resources**.  
 - Identities (the subject): can be IAM user, IAM Group, IAM Role 
 - Access (the verb) 
@@ -116,12 +118,18 @@ The world you observe is composed by events that happen continuously; you can ca
   
 ![image](https://github.com/user-attachments/assets/912247d9-0ac7-4079-9632-146320c87fbd) 
   
+
+### Characteristics of different source systems
+
 Databases:
 - JDBC/ODBC API connectors can be configured to ingest at time intervals, or when the batch reaches a certain size
 or you can use:
 - ingestion tools (AWS Glue ETL, Informatica)
 
 APIs:
+
+APIs allow to exchange data programmatically (=through code) over HTTP requests and responses.
+
 - they have several limitations, i.e. how much data per batch or how frequently --> **no streaming**
 - documentation is not always straightforward
 - more modern tools offer better API experience, providing user libraries that simplify the connection.
