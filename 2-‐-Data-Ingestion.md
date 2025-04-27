@@ -180,13 +180,9 @@ Kafka is a way to make data transfer through a network easier and faster: you mo
   
 AWS Kinesis and Kafka are essentially the same, a Kafka topic is called a stream in Kinesis, and a topic partition is called a **shard** in Kinesis. **Kinesis offers automatic scaling**, i.e, it can add more shards automatically so you don't have to calculate traffic and re-size your kafka as the traffic peaks.  
   
-| Feature | Apache Flink | Apache Spark (Structured Streaming) |
-|:—|:—|
-| Processing model | True real-time (record-by-record) | Micro-batches (mini-batch streaming) |
-| Latency | Very low (~milliseconds) | Higher (~seconds, depending on batch size) |
-| Fault tolerance | Exactly-once processing native, very strong state management | Exactly-once semantics available, but with micro-batches |
-| Event time support | Very strong (perfect for late data, event time windows) | Good, but slightly more complex |
-| State management | Native large-scale state (rocksdb integration), very efficient | Limited to in-memory state and joins |
-| Use case fit | Real-time alerting, fraud detection, continuous data pipelines | ETL, machine learning batch jobs, near real-time analytics |
-| Integration with Kafka | Flink can process each Kafka event immediately as it arrives | Spark buffers events for a batch and then processes |
-| Deployment | Lightweight for pure streaming | Heavier, needs cluster and tuning |
+The data consumer can be Apache Flink (faster, if speed is everything), Apache Spark (micro batches, can do more advanced analysis), or their AWS managed version, or you can also use AWS Lambda or AWS Glue, or build your own consumer; these tools allow you to process data further, save to S3, database, dashboard, etc.  
+  
+**Streaming and CDC**  
+  
+Typically the best practice for CDC today, is to set up kafka to stream the source database log + some sort of tracking of schema evolution, (i..e adding, renamin, deleting tables, columns, views. etc) in case the log does not track it completely or not at all.  
+  
