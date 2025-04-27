@@ -16,10 +16,12 @@ Data sources can be of 3 types:
   
   > **ACID:**  
   > Although no sql databases don't come ACID compliant out of the box, you can still obtain full or partial ACID compliance, with additional work and configuration. Besides that, relaxing some of these can give you more speed, but with risks that need to be evaluated:
-  > - Atomicity: defined sets of transactions are treated as one: either all complete or none of them
-  > - Consistency: this is **not** the strong vs. eventual consistency. This is about respecting the database constraints, i.e. stock level for an item cannot go below zero.
-  > - Isolation: concurrent transactions, happening at the same time, are still processed in sequence and separately, meaning that they respect a queue. i.e. if you have 10 items for some product, and you receive 2 orders for 7 each at the same time, the second order will fail because the remaining quantity is 3 and the order violates the consistency rule, that stock cannot go below zero.
-  > - Durability: once the transaction is complete, it will stay, even if the database crashes or loses power. this means that the transaction is written to disk and then you receive the message that it is "done".   
+**In general, there is a trade-off between the risk of losing some data and the speed you can ingest data.**
+So keep in mind ACID vs. speed:  
+  > - Atomicity: defined sets of transactions are treated as one: either all complete or none of them. Writing to different tables takes time.
+  > - Consistency: this is **not** the strong vs. eventual consistency. This is about respecting the database constraints, i.e. stock level for an item cannot go below zero. Testing consistency takes time.
+  > - Isolation: concurrent transactions, happening at the same time, are still processed in sequence and separately, meaning that they respect a queue. i.e. if you have 10 items for some product, and you receive 2 orders for 7 each at the same time, the second order will fail because the remaining quantity is 3 and the order violates the consistency rule, that stock cannot go below zero. Isolation takes time.  
+  > - Durability: once the transaction is complete, it will stay, even if the database crashes or loses power. this means that the transaction is written to disk and then you receive the message that it is "done". Saving takes time.  
     
   
 **Files: Object storage**
@@ -178,11 +180,13 @@ This just in case is also against the principles of all modern production system
   
 Kafka is a way to make data transfer through a network easier and faster: you move json files as they arrive, and only apply some filtering logic that delivers different data to different destinations. You can replay (re-transfer) these data in case some messages are lost or the consumer has crashed, which is the D in ACID.  
   
-AWS Kinesis and Kafka are essentially the same, a Kafka topic is called a stream in Kinesis, and a topic partition is called a **shard** in Kinesis. **Kinesis offers automatic scaling**, i.e, it can add more shards automatically so you don't have to calculate traffic and re-size your kafka as the traffic peaks.  
+AWS Kinesis and Kafka are essentially the same, a Kafka topic is called a stream in Kinesis, and a topic partition is called a **shard** in Kinesis. **Kinesis offers automatic scaling**, i.e, it can add more shards automatically so you don't have to calculate traffic and re-size your kafka as the traffic peaks. Kafka can handle bigger messages (20 MB vs 1MB for Kinesis); most messages are 1KB or less, but video requires Kafka.  
   
 The data consumer can be Apache Flink (faster, if speed is everything), Apache Spark (micro batches, can do more advanced analysis), or their AWS managed version, or you can also use AWS Lambda or AWS Glue, or build your own consumer; these tools allow you to process data further, save to S3, database, dashboard, etc.  
   
 **Streaming and CDC**  
   
-Typically the best practice for CDC today, is to set up kafka to stream the source database log + some sort of tracking of schema evolution, (i..e adding, renamin, deleting tables, columns, views. etc) in case the log does not track it completely or not at all.  
+Typically the best practice for CDC today, is to set up kafka to stream the source database log + some sort of tracking of schema evolution, (i..e adding, renamin, deleting tables, columns, views. etc) in case the log does not track it completely or not at all. 
+
+ 
   
