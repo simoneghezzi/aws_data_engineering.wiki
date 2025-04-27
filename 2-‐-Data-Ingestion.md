@@ -134,7 +134,7 @@ APIs allow to exchange data programmatically (=through code) over HTTP requests 
 - documentation is not always straightforward
 - more modern tools offer better API experience, providing user libraries that simplify the connection.
 - there are tools that can help, too.
-- recommendation is to **use the standard way** and not invest time to dive into the weeds of a custom solution unless there's npo other option
+- recommendation is to **use the standard way** and not invest time to dive into a custom solution unless there's no other option; i.e. respect the limit of how many individual items you can visualize per call, and use **pagination** instead.
 
 Files:
 - sometimes ingestion cannot be totally automated, i.e. when you receive it via email or similar
@@ -174,3 +174,19 @@ The T step can be posponed or not done at all, and this can lead to **data swamp
 This just in case is also against the principles of all modern production systems, to keep things as light as possible. So the key is that you must be **very disciplined with transformation**, or at least with **cataloguing** all the data that comes in, before risking to be overwhelmed.
 
 
+### Streaming  
+  
+Kafka is a way to make data transfer through a network easier and faster: you move json files as they arrive, and only apply some filtering logic that delivers different data to different destinations. You can replay (re-transfer) these data in case some messages are lost or the consumer has crashed, which is the D in ACID.  
+  
+AWS Kinesis and Kafka are essentially the same, a Kafka topic is called a stream in Kinesis, and a topic partition is called a **shard** in Kinesis. **Kinesis offers automatic scaling**, i.e, it can add more shards automatically so you don't have to calculate traffic and re-size your kafka as the traffic peaks.  
+  
+| Feature | Apache Flink | Apache Spark (Structured Streaming) |
+|:—|:—|
+| Processing model | True real-time (record-by-record) | Micro-batches (mini-batch streaming) |
+| Latency | Very low (~milliseconds) | Higher (~seconds, depending on batch size) |
+| Fault tolerance | Exactly-once processing native, very strong state management | Exactly-once semantics available, but with micro-batches |
+| Event time support | Very strong (perfect for late data, event time windows) | Good, but slightly more complex |
+| State management | Native large-scale state (rocksdb integration), very efficient | Limited to in-memory state and joins |
+| Use case fit | Real-time alerting, fraud detection, continuous data pipelines | ETL, machine learning batch jobs, near real-time analytics |
+| Integration with Kafka | Flink can process each Kafka event immediately as it arrives | Spark buffers events for a batch and then processes |
+| Deployment | Lightweight for pure streaming | Heavier, needs cluster and tuning |
