@@ -187,6 +187,19 @@ The data consumer can be Apache Flink (faster, if speed is everything), Apache S
 **Streaming and CDC**  
   
 Typically the best practice for CDC today, is to set up kafka to stream the source database log + some sort of tracking of schema evolution, (i..e adding, renamin, deleting tables, columns, views. etc) in case the log does not track it completely or not at all. 
-
- 
   
+***
+  
+## Week 3: Data Ops    
+ 
+Focus now will be on the first 2 pillars od DataOps:  
+<img width="656" alt="image" src="https://github.com/user-attachments/assets/bdfa677e-65c9-4179-9e82-bba18f5a4327" />  
+  
+Regarding **automation**, we'll build our own Terraform file:    
+  
+<img width="861" alt="image" src="https://github.com/user-attachments/assets/1f52ffc2-f083-404b-8130-c38b6413d9ce" />  
+  
+Regarding observability and monitoring, we'll talk to the people that build monitoring products, such as datakitchen, montecarlo, great expectations and gable.  
+  
+
+
