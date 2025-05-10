@@ -201,5 +201,7 @@ Regarding **automation**, we'll build our own Terraform file:
   
 Regarding observability and monitoring, we'll talk to the people that build monitoring products, such as datakitchen, montecarlo, great expectations and gable.  
   
+Advice from Chris Bergh, founder of DataOps: **build tests for your code**, don't be a hero that is available to fix his own code when it breaks. Heroes eventually burn out
+Don't trust your code, your service, don't hope for the best, prove with testing that your code works. 
 
 
