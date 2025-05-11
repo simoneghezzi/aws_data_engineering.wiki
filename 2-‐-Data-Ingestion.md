@@ -204,4 +204,19 @@ Regarding observability and monitoring, we'll talk to the people that build moni
 Advice from Chris Bergh, founder of DataOps: **build tests for your code**, don't be a hero that is available to fix his own code when it breaks. Heroes eventually burn out
 Don't trust your code, your service, don't hope for the best, prove with testing that your code works. 
 
+One key concept of DataOps is CICD; essentially it means **having tests that validate your code before you integrate and deploy it. This is the essential shift in mentality from the past. It's essentially test-driven-developement.**  
+The problem to me is that SQL is more difficult to test than i.e. Python. So the question is if I should just use TRY...CATCH, or some more advanced tool for testing?  
+Apparently T-SQL is not enough for automated testing: it can do TRY...CATCH to handle errors, but essentially you cannot do much more.
+The way to go about SQL testing is:
+  - Connect to the DWH with Python and run tests in Python
+  - Use dbt
+  - Use more sophisticated tools like Great Expectations
+
+These tools allow CICD-friendly testing, i.e. github actions, integration with Airflow, etc..
+
+
+
+
+
+  
 
