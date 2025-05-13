@@ -212,7 +212,8 @@ The way to go about SQL testing is:
   - Use dbt
   - Use more sophisticated tools like Great Expectations
 
-These tools allow CICD-friendly testing, i.e. github actions, integration with Airflow, etc..
+These tools allow CICD-friendly testing, i.e. github actions, integration with Airflow, etc..  
+  
 
 
 
