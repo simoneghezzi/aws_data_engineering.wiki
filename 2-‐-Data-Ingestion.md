@@ -204,23 +204,25 @@ Regarding observability and monitoring, we'll talk to the people that build moni
 Advice from Chris Bergh, founder of DataOps: **build tests for your code**, don't be a hero that is available to fix his own code when it breaks. Heroes eventually burn out
 Don't trust your code, your service, don't hope for the best, prove with testing that your code works. 
 
-**Automation**
-One key concept of DataOps is CICD; essentially it means **having tests that validate your code before you integrate and deploy it. This is the essential shift in mentality from the past. It's essentially test-driven-developement.**  
+**Automation**  
+One key concept of DataOps is **CICD**: essentially it means **having tests that validate your code before you integrate and deploy it. This is the essential shift in mentality from the past. It's essentially test-driven-developement.**  
 The problem to me is that SQL is more difficult to test than i.e. Python. So the question is if I should just use TRY...CATCH, or some more advanced tool for testing?  
 Apparently T-SQL is not enough for automated testing: it can do TRY...CATCH to handle errors, but essentially you cannot do much more.
-The way to go about SQL testing is:
-  - Connect to the DWH with Python and run tests in Python
-  - Use dbt
-  - Use more sophisticated tools like Great Expectations
-
+The way to go about SQL testing is:  
+  - Connect to the DWH with Python and run tests in Python  
+  - Use dbt  
+  - Use more sophisticated tools like Great Expectations  
+  
 These tools allow CICD-friendly testing, i.e. github actions, integration with Airflow, etc..  
 But in essence, **testing data pipelines follows the same rules as testing any other software product**; only you need the right tools that compensate the limitations of SQL when it comes to testing.  
 Testing typically happens at every step of the process, when ingesting, when transforming, when serving, etc.  
+  
 Another important concept in DataOps automation is **version control not only for code, but also for data and for infrastructure (as a code)**, that allows you to roll back to previous versions od your code and/or data and/or your infrastructure.  
-
-Regarding infrastructure as code, originally this was done using the linux shell, tedious to write and imperative; with the cloud came Terraform, Ansible and the cloud providers equivalents. All have declarative language which looks like a JSON file: i.e.
-
-resource <which resource> <give it a name> {options}  
+  
+The third pillar of DataOps is **infrastructure as code**:
+Originally this was done using the linux shell (Bash = bourne again shell), tedious to write and imperative; with the cloud came **Terraform**, Ansible and the cloud providers equivalents. All have **declarative language** which looks like a JSON file: i.e.  
+  
+`resource <which resource> <give it a name> {options}  
   
 As you can see, it gives you the desired end state. They are **idempotent**, which means that i.e. if your command says it wants 5 EC2 instances as end state, Terraform will check how many are running and launch only those missing. On the other hand, BASH will create 5 new instances every time unless you tell it to first delete all EC2 instances before creating new ones.
 
