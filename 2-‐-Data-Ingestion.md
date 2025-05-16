@@ -220,11 +220,36 @@ Testing typically happens at every step of the process, when ingesting, when tra
 Another important concept in DataOps automation is **version control not only for code, but also for data and for infrastructure (as a code)**, that allows you to roll back to previous versions od your code and/or data and/or your infrastructure.  
   
 The third pillar of DataOps is **infrastructure as code**:
-Originally this was done using the linux shell (Bash = bourne again shell), tedious to write and imperative; with the cloud came **Terraform**, Ansible and the cloud providers equivalents. All have **declarative language** which looks like a JSON file: i.e.  
+It allows you to **version control your infrastructure** in the same way that you do with your code and data.  
   
-`resource <which resource> <give it a name> {options}  
+<img width="792" alt="image" src="https://github.com/user-attachments/assets/811ddf43-1c3c-47db-9ca2-35e6ff944b64" />
+
+Originally this was done using the linux shell (BASH = bourne again shell), tedious to write and imperative; with the cloud came **Terraform**, Ansible and the cloud providers equivalents. All have **declarative language** which looks like a JSON file: i.e.  
   
-As you can see, it gives you the desired end state. They are **idempotent**, which means that i.e. if your command says it wants 5 EC2 instances as end state, Terraform will check how many are running and launch only those missing. On the other hand, BASH will create 5 new instances every time unless you tell it to first delete all EC2 instances before creating new ones.
+```
+resource <which resource> <give it a name> {options}  
+```
+    
+As you can see, it gives you the desired end state. They are **idempotent**: you can run the same operation multiple times, and the result will always be the same.
+i.e. if your command says it wants 5 EC2 instances as end state, Terraform will check how many are running and launch only those missing.  
+```
+resource "aws_instance" "web" {
+  count = 5
+  ...
+}
+```
+  
+On the other hand, BASH will create 5 new instances every time unless you tell it to first delete all EC2 instances before creating new ones.  
+```
+aws ec2 run-instances --image-id ami-123 --count 5 ...
+```
+If you’re managing cloud infrastructure and want safety and predictability, idempotence is a big deal — it reduces risk, errors, and manual cleanup.  
+
+
+<img width="861" alt="image" src="https://github.com/user-attachments/assets/68979856-0703-4fc7-8844-28907c81f54b" />  
+  
+<img width="412" alt="image" src="https://github.com/user-attachments/assets/4a5f2468-d0d6-4814-929f-36cf30fd71fd" />
+<img width="398" alt="image" src="https://github.com/user-attachments/assets/e654ea78-6921-486e-b701-fe5472f91532" />
 
 
 
